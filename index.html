@@ -3,39 +3,58 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>John Edward — Portfolio 2026</title>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600;700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<title>John Edward Simanjuntak — Portfolio 2026</title>
+<meta name="description" content="Portofolio John Edward Simanjuntak — Mahasiswa Ilmu Komputer UPN Veteran Jawa Timur. Fokus pada AI Engineering, Machine Learning, NLP, Computer Vision, dan Backend API.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;500;600;700&family=Barlow:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --blue-dark: #0a0a0a;
-    --blue-mid: #1a1a1a;
-    --purple: #333333;
-    --pink: #555555;
-    --white: #ffffff;
-    --glass: rgba(255,255,255,0.06);
-    --glass-border: rgba(255,255,255,0.12);
+    --bg: #080808;
+    --bg-elevated: #111111;
+    --surface: rgba(255, 255, 255, 0.045);
+    --surface-hover: rgba(255, 255, 255, 0.08);
+    --border: rgba(255, 255, 255, 0.11);
+    --border-strong: rgba(255, 255, 255, 0.26);
+    --text: #f5f5f5;
+    --text-muted: rgba(255, 255, 255, 0.64);
+    --text-dim: rgba(255, 255, 255, 0.42);
+    --accent: #ffffff;
+    --status-ok: #7ee787;
+    --status-bg: rgba(126, 231, 135, 0.1);
+    --status-border: rgba(126, 231, 135, 0.28);
+    --radius-lg: 20px;
+    --radius-md: 14px;
+    --radius-sm: 10px;
+    --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --display: 'Bebas Neue', sans-serif;
+    --cond: 'Barlow Condensed', sans-serif;
+    --body: 'Barlow', sans-serif;
+    --container: 1220px;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
-
   html { scroll-behavior: smooth; }
 
   body {
-    font-family: 'Barlow', sans-serif;
-    background: var(--blue-dark);
-    color: var(--white);
+    font-family: var(--body);
+    background: var(--bg);
+    color: var(--text);
     overflow-x: hidden;
+    line-height: 1.6;
   }
 
-  /* ── GRADIENT MESH BG ── */
+  body.modal-open { overflow: hidden; }
+
+  /* ── BACKGROUND LAYERS ── */
   .mesh {
     position: fixed;
     inset: 0;
     z-index: 0;
     background:
-      radial-gradient(ellipse 70% 60% at 20% 30%, rgba(60,60,60,0.9) 0%, transparent 70%),
-      radial-gradient(ellipse 60% 70% at 80% 70%, rgba(30,30,30,0.8) 0%, transparent 65%),
-      linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #2a2a2a 100%);
+      radial-gradient(ellipse 65% 55% at 15% 18%, rgba(72, 72, 72, 0.34) 0%, transparent 65%),
+      radial-gradient(ellipse 55% 60% at 85% 75%, rgba(45, 45, 45, 0.38) 0%, transparent 68%),
+      linear-gradient(150deg, #070707 0%, #101010 52%, #181818 100%);
     pointer-events: none;
   }
 
@@ -43,70 +62,100 @@
     position: fixed;
     inset: 0;
     z-index: 0;
-    opacity: 0.04;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     background-size: 200px;
     pointer-events: none;
   }
 
   section, nav, footer { position: relative; z-index: 1; }
 
+  .container {
+    width: 100%;
+    max-width: var(--container);
+    margin: 0 auto;
+  }
+
   /* ── NAV ── */
   nav {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 1.5rem 5vw;
-    border-bottom: 1px solid var(--glass-border);
-    backdrop-filter: blur(12px);
+    padding: 1.15rem 5vw;
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(13,27,110,0.4);
+    background: rgba(8, 8, 8, 0.78);
   }
 
   .nav-logo {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 1.6rem;
-    letter-spacing: 0.15em;
-    background: linear-gradient(90deg, #fff 0%, rgba(255,255,255,0.6) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    font-family: var(--display);
+    font-size: 1.55rem;
+    letter-spacing: 0.14em;
+    color: var(--text);
+    text-decoration: none;
+    white-space: nowrap;
   }
 
   .nav-links {
     display: flex;
-    gap: 2.5rem;
+    gap: 2rem;
     list-style: none;
   }
 
   .nav-links a {
-    font-family: 'Barlow Condensed', sans-serif;
+    font-family: var(--cond);
     font-size: 0.85rem;
+    font-weight: 500;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: rgba(255,255,255,0.7);
+    color: var(--text-muted);
     text-decoration: none;
-    transition: color 0.3s;
+    transition: color 0.25s;
+    position: relative;
+    padding-bottom: 3px;
   }
 
-  .nav-links a:hover { color: #fff; }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 1px;
+    background: #fff;
+    transition: width 0.25s ease;
+  }
+
+  .nav-links a:hover,
+  .nav-links a.active {
+    color: #fff;
+  }
+
+  .nav-links a:hover::after,
+  .nav-links a.active::after {
+    width: 100%;
+  }
 
   .nav-year {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.8rem;
-    letter-spacing: 0.3em;
-    color: rgba(255,255,255,0.4);
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    white-space: nowrap;
   }
 
   /* ── HERO ── */
   #hero {
-    min-height: 100vh;
+    min-height: calc(100vh - 64px);
     display: flex;
     flex-direction: column;
     justify-content: center;
-    align-items: flex-start;
-    padding: 6rem 5vw 4rem;
+    padding: 4.5rem 5vw 3.5rem;
     position: relative;
     overflow: hidden;
   }
@@ -118,34 +167,43 @@
     overflow: hidden;
   }
 
-  .hero-lines::before, .hero-lines::after {
+  .hero-lines::before,
+  .hero-lines::after {
     content: '';
     position: absolute;
-    background: rgba(255,255,255,0.08);
+    background: rgba(255, 255, 255, 0.06);
   }
 
   .hero-lines::before {
-    width: 2px;
-    height: 100%;
-    right: 20vw;
-    top: 0;
-    transform: skewX(-15deg);
+    width: 1px;
+    height: 120%;
+    right: 18vw;
+    top: -10%;
+    transform: skewX(-14deg);
   }
 
   .hero-lines::after {
     width: 100%;
-    height: 2px;
-    top: 25%;
+    height: 1px;
+    top: 22%;
     left: 0;
   }
 
+  .hero-inner {
+    width: 100%;
+    max-width: var(--container);
+    margin: 0 auto;
+    position: relative;
+  }
+
   .hero-tag {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.75rem;
-    letter-spacing: 0.4em;
+    font-family: var(--cond);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.36em;
     text-transform: uppercase;
-    color: rgba(255,255,255,0.5);
-    margin-bottom: 1.5rem;
+    color: var(--text-muted);
+    margin-bottom: 1.25rem;
     display: flex;
     align-items: center;
     gap: 1rem;
@@ -153,85 +211,188 @@
 
   .hero-tag::before {
     content: '';
-    width: 40px;
+    width: 36px;
     height: 1px;
-    background: rgba(255,255,255,0.4);
+    background: rgba(255, 255, 255, 0.45);
     display: inline-block;
   }
 
   .hero-title {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(4rem, 15vw, 18rem); /* Adjusted minimum size */
-    line-height: 0.88;
-    letter-spacing: -0.01em;
-    color: white;
-    text-shadow: 8px 8px 0px rgba(255,255,255,0.08);
-    position: relative;
+    font-family: var(--display);
+    font-size: clamp(4.2rem, 14vw, 13.5rem);
+    line-height: 0.86;
+    letter-spacing: 0.01em;
+    color: #fff;
+    text-shadow: 10px 10px 0 rgba(255, 255, 255, 0.04);
   }
 
   .hero-title .outline {
-    -webkit-text-stroke: 2px rgba(255,255,255,0.3);
+    -webkit-text-stroke: 2px rgba(255, 255, 255, 0.34);
     color: transparent;
     display: block;
   }
 
-  .hero-subtitle {
-    margin-top: 3rem;
+  .hero-bottom {
+    margin-top: 2.5rem;
     display: flex;
-    gap: 2rem;
-    align-items: center;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 2.5rem;
   }
 
-  .hero-subtitle p {
-    font-family: 'Barlow', sans-serif;
-    font-size: 1rem;
+  .hero-desc-group {
+    max-width: 540px;
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
     font-weight: 300;
-    color: rgba(255,255,255,0.6);
-    max-width: 320px;
-    line-height: 1.6;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 1.75rem;
   }
 
-  .hero-cta {
-    display: inline-block;
-    padding: 0.8rem 2rem;
-    border: 1px solid rgba(255,255,255,0.3);
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.8rem;
-    letter-spacing: 0.3em;
+  .hero-desc strong {
+    color: #fff;
+    font-weight: 500;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.85rem 1.7rem;
+    border-radius: 999px;
+    font-family: var(--cond);
+    font-size: 0.84rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: white;
     text-decoration: none;
-    transition: all 0.3s;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    border: 1px solid transparent;
     white-space: nowrap;
-    backdrop-filter: blur(8px);
-    background: rgba(255,255,255,0.05);
   }
 
-  .hero-cta:hover {
-    background: rgba(255,255,255,0.15);
-    border-color: rgba(255,255,255,0.6);
+  .btn-primary {
+    background: #ffffff;
+    color: #080808;
+    border-color: #ffffff;
+  }
+
+  .btn-primary:hover {
+    background: rgba(255, 255, 255, 0.86);
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary {
+    background: var(--surface);
+    color: #fff;
+    border-color: var(--border-strong);
+    backdrop-filter: blur(8px);
+  }
+
+  .btn-secondary:hover {
+    background: var(--surface-hover);
+    border-color: #fff;
+    transform: translateY(-2px);
+  }
+
+  .hero-socials {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.2rem;
+    margin-top: 1.35rem;
+  }
+
+  .social-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.48rem;
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s ease, transform 0.2s ease;
+  }
+
+  .social-link svg {
+    width: 15px;
+    height: 15px;
+    opacity: 0.78;
+    flex-shrink: 0;
+  }
+
+  .social-link:hover {
+    color: #fff;
+    transform: translateY(-1px);
+  }
+
+  .social-link:hover svg { opacity: 1; }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(105px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+  }
+
+  .stat-box {
+    background: rgba(14, 14, 14, 0.82);
+    padding: 1.05rem 1.15rem;
+  }
+
+  .stat-value {
+    font-family: var(--display);
+    font-size: 2rem;
+    line-height: 1;
+    color: #fff;
+    letter-spacing: 0.03em;
+  }
+
+  .stat-label {
+    font-family: var(--cond);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-top: 0.35rem;
   }
 
   .hero-scroll {
     position: absolute;
-    bottom: 2.5rem;
+    bottom: 2rem;
     right: 5vw;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 0.5rem;
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.7rem;
+    font-family: var(--cond);
+    font-size: 0.68rem;
     letter-spacing: 0.3em;
     text-transform: uppercase;
-    color: rgba(255,255,255,0.4);
+    color: var(--text-dim);
     writing-mode: vertical-rl;
   }
 
   .scroll-line {
     width: 1px;
-    height: 60px;
-    background: linear-gradient(to bottom, rgba(255,255,255,0.5), transparent);
+    height: 48px;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.55), transparent);
     animation: scrollPulse 2s ease-in-out infinite;
   }
 
@@ -240,369 +401,828 @@
     50% { opacity: 1; transform: scaleY(1); }
   }
 
-  /* ── ABOUT ── */
-  #about {
-    padding: 8rem 5vw;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 5rem;
-    align-items: center;
+  /* ── SHARED SECTION HEADER ── */
+  .section-pad {
+    padding: 6.5rem 5vw;
   }
 
-  .about-photo-wrap {
-    position: relative;
-  }
-
-  .about-photo-frame {
-    width: 100%;
-    max-width: 380px;
-    aspect-ratio: 3/4;
-    border-radius: 24px;
-    background: var(--glass);
-    border: 1px solid var(--glass-border);
-    overflow: hidden;
-    position: relative;
-    backdrop-filter: blur(10px);
-  }
-
-  .about-photo-frame::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 50%, rgb(0, 0, 0) 100%);
-    z-index: 1;
-  }
-
-  .photo-placeholder {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    gap: 1rem;
-    color: rgba(255,255,255,0.3);
-    font-family: 'Barlow Condensed', sans-serif;
-    letter-spacing: 0.2em;
-    font-size: 0.8rem;
-    text-transform: uppercase;
-  }
-
-  /* Consolidated Inline Styles for Cleaner Code */
-  .photo-icon {
-    font-size: 4rem;
-    opacity: 0.3;
-    border-radius: 20px;
-    overflow: hidden;
-    border: 1px solid var(--glass-border);
-    width: 100%;
-    height: 100%;
-  }
-  
-  .photo-icon img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.4s;
-  }
-
-  .about-tag-float {
-    position: absolute;
-    bottom: -1.5rem;
-    right: -1.5rem;
-    background: linear-gradient(135deg, #2a2a2a, #555);
-    padding: 1rem 1.5rem;
-    border-radius: 16px;
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 1.1rem;
-    letter-spacing: 0.1em;
-    box-shadow: 0 8px 32px rgb(0, 0, 0);
-  }
-
-  .about-label {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.75rem;
-    letter-spacing: 0.4em;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.4);
-    margin-bottom: 1rem;
-  }
-
-  .about-name {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(3rem, 6vw, 5rem);
-    line-height: 1;
-    letter-spacing: 0.05em;
-    margin-bottom: 1.5rem;
-  }
-
-  .about-bio {
-    font-size: 1rem;
-    font-weight: 300;
-    color: rgba(255,255,255,0.65);
-    line-height: 1.8;
-    margin-bottom: 3rem;
-    padding-left: 1rem;
-    border-left: 2px solid rgba(255,255,255,0.2);
-  }
-
-  .skills-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
-  }
-
-  .skill-item {
-    background: var(--glass);
-    border: 1px solid var(--glass-border);
-    border-radius: 12px;
-    padding: 1rem 1.2rem;
-    backdrop-filter: blur(8px);
-  }
-
-  .skill-name {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.75rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.5);
-    margin-bottom: 0.6rem;
-  }
-
-  .skill-bar-wrap {
-    height: 4px;
-    background: rgba(255,255,255,0.1);
-    border-radius: 2px;
-    overflow: hidden;
-  }
-
-  .skill-bar {
-    height: 100%;
-    border-radius: 2px;
-    background: linear-gradient(90deg, #888, #fff);
-    animation: growBar 1.5s ease forwards;
-    transform-origin: left;
-    transform: scaleX(0);
-  }
-
-  @keyframes growBar {
-    to { transform: scaleX(1); }
-  }
-
-  .skill-pct {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.7rem;
-    color: rgba(255,255,255,0.4);
-    margin-top: 0.3rem;
-    text-align: right;
-  }
-
-  /* ── SECTION HEADING ── */
-  .sec-heading {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(3rem, 8vw, 7rem);
-    letter-spacing: 0.05em;
+  .sec-header {
     text-align: center;
-    margin-bottom: 0.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .sec-eyebrow {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 0.65rem;
+  }
+
+  .sec-heading {
+    font-family: var(--display);
+    font-size: clamp(2.9rem, 7vw, 5.4rem);
+    letter-spacing: 0.04em;
+    line-height: 0.96;
+    color: #fff;
+  }
+
+  .sec-sub {
+    max-width: 600px;
+    margin: 0.9rem auto 0;
+    font-size: 0.98rem;
+    font-weight: 300;
+    color: var(--text-muted);
   }
 
   .sec-line {
-    width: 60px;
+    width: 56px;
     height: 2px;
-    background: linear-gradient(90deg, #555, #fff);
-    margin: 0 auto 4rem;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.25), #fff);
+    margin: 1.25rem auto 0;
   }
 
-  /* ── EXPERIENCE ── */
-  #experience {
-    padding: 8rem 5vw;
+  /* ── FILTER BAR ── */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-bottom: 2.5rem;
   }
 
-  .exp-grid {
+  .filter-btn {
+    padding: 0.5rem 1.2rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    font-family: var(--cond);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .filter-btn:hover {
+    border-color: var(--border-strong);
+    color: #fff;
+  }
+
+  .filter-btn.active {
+    background: #fff;
+    color: #080808;
+    border-color: #fff;
+  }
+
+  /* ── IT PROJECTS ── */
+  .projects-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(12, 1fr);
     gap: 1.5rem;
   }
 
-  .exp-card {
-    background: var(--glass);
-    border: 1px solid var(--glass-border);
-    border-radius: 20px;
+  .project-card {
+    grid-column: span 6;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
     padding: 2rem;
-    backdrop-filter: blur(10px);
-    transition: transform 0.3s, border-color 0.3s;
+    backdrop-filter: blur(12px);
+    display: flex;
+    flex-direction: column;
+    gap: 1.35rem;
     position: relative;
+    overflow: hidden;
+    transition: transform 0.28s ease, border-color 0.28s ease, background 0.28s ease;
+  }
+
+  .project-card.featured {
+    grid-column: span 12;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 2.25rem;
+    align-items: stretch;
+    padding: 2.3rem;
+  }
+
+  .project-card.hidden {
+    display: none;
+  }
+
+  .project-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-strong);
+    background: rgba(255, 255, 255, 0.062);
+  }
+
+  .project-main {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+  }
+
+  .project-meta-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .project-idx {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    padding: 0.28rem 0.72rem;
+    border-radius: 999px;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    color: var(--status-ok);
+    background: var(--status-bg);
+    border: 1px solid var(--status-border);
+  }
+
+  .status-badge::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--status-ok);
+  }
+
+  .project-title {
+    font-family: var(--display);
+    font-size: clamp(1.9rem, 3.2vw, 2.65rem);
+    line-height: 0.98;
+    letter-spacing: 0.03em;
+    color: #fff;
+  }
+
+  .project-subtitle {
+    font-family: var(--cond);
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-top: -0.6rem;
+  }
+
+  .project-desc {
+    font-size: 0.95rem;
+    font-weight: 300;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  .metrics-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(98px, 1fr));
+    gap: 0.7rem;
+  }
+
+  .metric-pill {
+    background: rgba(0, 0, 0, 0.36);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.72rem 0.85rem;
+  }
+
+  .metric-val {
+    font-family: var(--mono);
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: #fff;
+    line-height: 1.2;
+  }
+
+  .metric-lbl {
+    font-family: var(--cond);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-top: 0.22rem;
+  }
+
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .tag {
+    padding: 0.28rem 0.68rem;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.03);
+    font-family: var(--mono);
+    font-size: 0.69rem;
+    color: rgba(255, 255, 255, 0.76);
+  }
+
+  .project-footer {
+    margin-top: auto;
+    padding-top: 0.4rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+  }
+
+  .detail-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.62rem 1.2rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    color: #fff;
+    font-family: var(--cond);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.22s ease;
+  }
+
+  .detail-btn:hover {
+    background: #fff;
+    color: #080808;
+    border-color: #fff;
+  }
+
+  .project-note-inline {
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    color: var(--text-dim);
+  }
+
+  /* ── DATA VIZ PANEL INSIDE PROJECT CARDS ── */
+  .viz-panel {
+    background: rgba(0, 0, 0, 0.42);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.35rem 1.35rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .viz-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding-bottom: 0.65rem;
+  }
+
+  .viz-title {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  .viz-unit {
+    font-family: var(--mono);
+    font-size: 0.64rem;
+    color: var(--text-dim);
+  }
+
+  .bar-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 0.72rem;
+  }
+
+  .bar-row {
+    display: grid;
+    grid-template-columns: 128px 1fr 54px;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .bar-name {
+    font-family: var(--cond);
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .bar-row.best .bar-name {
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .bar-track {
+    height: 10px;
+    background: rgba(255, 255, 255, 0.07);
+    border-radius: 999px;
     overflow: hidden;
   }
 
-  .exp-card::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, rgba(255,255,255,0.04) 0%, transparent 60%);
-    pointer-events: none;
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.34);
+    transform-origin: left;
+    transform: scaleX(0);
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .exp-card:hover {
-    transform: translateY(-4px);
-    border-color: rgba(255,255,255,0.3);
+  .project-card.visible .bar-fill {
+    transform: scaleX(1);
   }
 
-  .exp-title {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 1.1rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    margin-bottom: 0.3rem;
+  .bar-row.best .bar-fill {
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.8), #fff);
   }
 
-  .exp-org {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.8rem;
-    letter-spacing: 0.2em;
-    color: rgba(255,255,255,0.4);
-    text-transform: uppercase;
-    margin-bottom: 1rem;
+  .bar-val {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    text-align: right;
   }
 
-  .exp-desc {
-    font-size: 0.9rem;
-    font-weight: 300;
-    color: rgba(255,255,255,0.6);
-    line-height: 1.6;
+  .bar-row.best .bar-val {
+    color: var(--status-ok);
+    font-weight: 500;
   }
 
-  .exp-divider {
-    width: 100%;
-    height: 1px;
-    background: rgba(255,255,255,0.1);
-    margin: 1rem 0 0;
+  .arch-flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.42rem;
+    padding-top: 0.75rem;
+    border-top: 1px dashed rgba(255, 255, 255, 0.12);
   }
 
-  /* ── PHOTO ── */
-  #photo {
-    padding: 8rem 5vw;
+  .arch-node {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    padding: 0.28rem 0.56rem;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: rgba(255, 255, 255, 0.88);
   }
-  
-  .photo-grid {
+
+  .arch-arrow {
+    color: var(--text-dim);
+    font-size: 0.75rem;
+  }
+
+  .format-chips {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.55rem;
+    padding-top: 0.75rem;
+    border-top: 1px dashed rgba(255, 255, 255, 0.12);
+  }
+
+  .fmt-chip {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+    padding: 0.48rem 0.55rem;
+    text-align: center;
+  }
+
+  .fmt-chip strong {
+    display: block;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: #fff;
+  }
+
+  .fmt-chip span {
+    font-family: var(--cond);
+    font-size: 0.66rem;
+    color: var(--text-dim);
+    letter-spacing: 0.06em;
+  }
+
+  /* ── SKILLS ── */
+  .skills-columns {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 1.5rem;
   }
 
-  .photo-card {
-    border-radius: 20px;
-    overflow: hidden;
-    border: 1px solid var(--glass-border);
-    aspect-ratio: 4/3;
-  }
-
-  .photo-card img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.4s;
-  }
-
-  .photo-card:hover img {
-    transform: scale(1.05);
-  }
-
-  /* ── DESIGN ── */
-  #design {
-    padding: 8rem 5vw;
-  }
-
-  .design-showcase {
-    background: rgba(0,0,0,0.3);
-    border: 1px solid var(--glass-border);
-    border-radius: 24px;
-    padding: 3rem;
+  .skill-group {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.85rem;
     backdrop-filter: blur(10px);
-    display: block; 
-  }
-  
-  .design-info h3 {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 2rem;
-    letter-spacing: 0.1em;
-    margin-bottom: 1rem;
   }
 
-  .design-info p {
-    font-size: 0.95rem;
+  .skill-group-num {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--text-dim);
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.16em;
+  }
+
+  .skill-group-title {
+    font-family: var(--display);
+    font-size: 1.85rem;
+    letter-spacing: 0.05em;
+    color: #fff;
+    margin-bottom: 0.45rem;
+  }
+
+  .skill-group-desc {
+    font-size: 0.88rem;
     font-weight: 300;
-    color: rgba(255,255,255,0.6);
-    line-height: 1.7;
-    margin-bottom: 1.5rem;
+    color: var(--text-muted);
+    margin-bottom: 1.25rem;
   }
 
-  .design-tags {
+  .skill-chip-wrap {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
   }
 
-  .design-tag {
-    padding: 0.3rem 0.8rem;
-    border: 1px solid rgba(255,255,255,0.2);
-    border-radius: 100px;
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.72rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: rgba(255,255,255,0.6);
+  .skill-chip {
+    padding: 0.38rem 0.82rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.04);
+    font-family: var(--cond);
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: rgba(255, 255, 255, 0.88);
+    transition: border-color 0.2s, background 0.2s;
   }
 
-  .design-mockup {
+  .skill-chip:hover {
+    border-color: rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  /* ── EXPERIENCE / KEPANITIAAN ── */
+  .exp-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 1.5rem;
-    height: auto;
-    width: 100%; 
   }
 
-  .mockup-card {
-    border-radius: 0;
+  .exp-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.85rem;
+    backdrop-filter: blur(10px);
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+  }
+
+  .exp-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-strong);
+  }
+
+  .exp-card.span-2 {
+    grid-column: span 2;
+  }
+
+  .exp-card.has-cert {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .exp-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .exp-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+  }
+
+  .exp-year {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    color: #fff;
+    padding: 0.24rem 0.68rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .exp-role-badge {
+    font-family: var(--cond);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+
+  .exp-title {
+    font-family: var(--display);
+    font-size: 2rem;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    color: #fff;
+  }
+
+  .exp-org {
+    font-family: var(--cond);
+    font-size: 0.86rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+
+  .exp-desc {
+    font-size: 0.94rem;
+    font-weight: 300;
+    color: var(--text-muted);
+    line-height: 1.68;
+  }
+
+  .exp-ref {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    color: var(--text-dim);
+    margin-top: 0.25rem;
+  }
+
+  .cert-thumb-btn {
+    padding: 0;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
     overflow: hidden;
-    border: 1px solid rgba(255,255,255,0.15);
-    aspect-ratio: 2/3;
-    width: 100%; 
+    background: #111;
+    cursor: pointer;
+    position: relative;
+    display: block;
+    width: 100%;
+    transition: transform 0.25s ease, border-color 0.25s ease;
   }
 
-  .mockup-card img {
+  .cert-thumb-btn:hover {
+    transform: scale(1.015);
+    border-color: #fff;
+  }
+
+  .cert-thumb-btn img {
+    width: 100%;
+    display: block;
+    height: auto;
+  }
+
+  .cert-overlay {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 0.65rem 1rem;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.86), transparent);
+    font-family: var(--cond);
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #fff;
+    text-align: right;
+  }
+
+  /* ── ABOUT ── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 4.5rem;
+    align-items: center;
+  }
+
+  .about-photo-wrap {
+    position: relative;
+    max-width: 380px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .about-photo-frame {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    border-radius: 24px;
+    overflow: hidden;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    position: relative;
+  }
+
+  .about-photo-frame img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    display: block;
   }
 
-  .mockup-card::after {
+  .about-photo-frame::after {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, transparent 50%);
+    background: linear-gradient(155deg, rgba(255, 255, 255, 0.08) 0%, transparent 45%, rgba(0, 0, 0, 0.55) 100%);
+    pointer-events: none;
   }
 
-  .mockup-card.featured {
-    background: linear-gradient(135deg, rgba(3, 0, 5, 0.8), rgba(85, 73, 80, 0.6));
+  .about-tag-float {
+    position: absolute;
+    bottom: -1.1rem;
+    right: -1rem;
+    background: #171717;
+    border: 1px solid var(--border-strong);
+    padding: 0.85rem 1.3rem;
+    border-radius: 14px;
+    font-family: var(--display);
+    font-size: 1.18rem;
+    line-height: 1.05;
+    letter-spacing: 0.08em;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75);
   }
+
+  .about-label {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 0.75rem;
+  }
+
+  .about-name {
+    font-family: var(--display);
+    font-size: clamp(2.8rem, 5.5vw, 4.6rem);
+    line-height: 0.94;
+    letter-spacing: 0.04em;
+    margin-bottom: 1.35rem;
+  }
+
+  .about-bio {
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--text-muted);
+    line-height: 1.8;
+    padding-left: 1.1rem;
+    border-left: 2px solid rgba(255, 255, 255, 0.26);
+    margin-bottom: 1.75rem;
+  }
+
+  .about-facts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.85rem;
+  }
+
+  .fact-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.9rem 1rem;
+  }
+
+  .fact-k {
+    font-family: var(--mono);
+    font-size: 0.64rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--text-dim);
+  }
+
+  .fact-v {
+    font-family: var(--cond);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: #fff;
+    margin-top: 0.22rem;
+  }
+
+  /* ── CREATIVE ARCHIVE (PHOTO & DESIGN) ── */
+  .creative-block {
+    background: rgba(0, 0, 0, 0.28);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    backdrop-filter: blur(10px);
+  }
+
+  .creative-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-bottom: 1.85rem;
+  }
+
+  .creative-panel { display: none; }
+  .creative-panel.active { display: block; }
+
+  .poster-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+
+  .gallery-item {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: #101010;
+    cursor: pointer;
+    position: relative;
+    padding: 0;
+    display: block;
+    width: 100%;
+    transition: border-color 0.25s, transform 0.25s;
+  }
+
+  .gallery-item:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-3px);
+  }
+
+  .gallery-item.poster { aspect-ratio: 2 / 3; }
+  .gallery-item.photo { aspect-ratio: 4 / 3; }
+
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+
+  .gallery-item:hover img { transform: scale(1.04); }
 
   /* ── FOOTER ── */
   footer {
     padding: 4rem 5vw 3rem;
-    border-top: 1px solid var(--glass-border);
+    border-top: 1px solid var(--border);
+    margin-top: 2rem;
+  }
+
+  .footer-inner {
+    max-width: var(--container);
+    margin: 0 auto;
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
+    gap: 2rem;
+    flex-wrap: wrap;
   }
 
   .footer-name {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(2rem, 5vw, 4rem);
-    line-height: 1;
-    letter-spacing: 0.05em;
-    background: linear-gradient(90deg, #fff 0%, rgba(255,255,255,0.4) 100%);
+    font-family: var(--display);
+    font-size: clamp(2.1rem, 4.8vw, 3.8rem);
+    line-height: 0.94;
+    letter-spacing: 0.04em;
+    background: linear-gradient(90deg, #fff 0%, rgba(255, 255, 255, 0.48) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
@@ -611,32 +1231,237 @@
     text-align: right;
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 0.55rem;
+    align-items: flex-end;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.55rem 1.25rem;
   }
 
   .footer-ig {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 0.8rem;
-    letter-spacing: 0.2em;
-    color: rgba(255,255,255,0.4);
+    font-family: var(--cond);
+    font-size: 0.84rem;
+    letter-spacing: 0.14em;
+    color: var(--text-dim);
     text-transform: uppercase;
   }
 
-  .footer-ig span {
-    color: rgba(255,255,255,0.8);
+  .footer-ig a {
+    color: #fff;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    padding-bottom: 1px;
+    text-transform: none;
+    letter-spacing: 0.03em;
+    font-family: var(--mono);
+    font-size: 0.76rem;
   }
+
+  .footer-ig a:hover { border-color: #fff; }
 
   .footer-copy {
-    font-family: 'Barlow', sans-serif;
-    font-size: 0.75rem;
-    color: rgba(255,255,255,0.25);
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--text-dim);
   }
 
-  /* ── ANIMATIONS ON SCROLL ── */
+  /* ── MODALS (PROJECT DETAIL & LIGHTBOX) ── */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.82);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+  }
+
+  .modal-backdrop.open { display: flex; }
+
+  .modal-dialog {
+    width: 100%;
+    max-width: 780px;
+    max-height: 88vh;
+    overflow-y: auto;
+    background: #121212;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    padding: 2.2rem;
+    position: relative;
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.8);
+  }
+
+  .modal-close {
+    position: sticky;
+    top: 0;
+    float: right;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--border-strong);
+    background: rgba(20, 20, 20, 0.9);
+    color: #fff;
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .modal-close:hover { background: #fff; color: #080808; }
+
+  .modal-eyebrow {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    margin-bottom: 0.4rem;
+  }
+
+  .modal-title {
+    font-family: var(--display);
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    line-height: 0.98;
+    color: #fff;
+    margin-bottom: 1.15rem;
+    padding-right: 2.5rem;
+  }
+
+  .modal-section {
+    margin-top: 1.35rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .modal-section h4 {
+    font-family: var(--cond);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #fff;
+    margin-bottom: 0.65rem;
+  }
+
+  .modal-section p,
+  .modal-section li {
+    font-size: 0.93rem;
+    font-weight: 300;
+    color: var(--text-muted);
+    line-height: 1.68;
+  }
+
+  .modal-section ul {
+    padding-left: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .modal-table-wrap { overflow-x: auto; margin-top: 0.5rem; }
+
+  .modal-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--mono);
+    font-size: 0.74rem;
+  }
+
+  .modal-table th,
+  .modal-table td {
+    padding: 0.55rem 0.65rem;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+
+  .modal-table th {
+    color: var(--text-dim);
+    font-weight: 500;
+    text-transform: uppercase;
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+  }
+
+  .modal-table td.num,
+  .modal-table th.num { text-align: right; }
+
+  .modal-table tr.highlight td {
+    color: var(--status-ok);
+    font-weight: 500;
+  }
+
+  .modal-caveat {
+    background: rgba(255, 255, 255, 0.04);
+    border-left: 2px solid rgba(255, 255, 255, 0.4);
+    padding: 0.75rem 1rem;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 1.25rem;
+  }
+
+  .lightbox-content {
+    max-width: 92vw;
+    max-height: 88vh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .lightbox-content img {
+    max-width: 90vw;
+    max-height: 78vh;
+    border-radius: 12px;
+    border: 1px solid var(--border-strong);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+    display: block;
+  }
+
+  .lightbox-caption {
+    font-family: var(--cond);
+    font-size: 0.85rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.82);
+    text-align: center;
+  }
+
+  .lightbox-close {
+    position: fixed;
+    top: 1.25rem;
+    right: 1.25rem;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--border-strong);
+    background: rgba(16, 16, 16, 0.9);
+    color: #fff;
+    font-size: 1.4rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .lightbox-close:hover { background: #fff; color: #080808; }
+
+  /* ── SCROLL REVEAL ── */
   .reveal {
     opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
+    transform: translateY(24px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
   }
 
   .reveal.visible {
@@ -644,38 +1469,37 @@
     transform: none;
   }
 
-  .reveal-delay-1 { transition-delay: 0.1s; }
-  .reveal-delay-2 { transition-delay: 0.2s; }
-  .reveal-delay-3 { transition-delay: 0.3s; }
-  .reveal-delay-4 { transition-delay: 0.4s; }
+  .reveal-delay-1 { transition-delay: 0.08s; }
+  .reveal-delay-2 { transition-delay: 0.16s; }
+  .reveal-delay-3 { transition-delay: 0.24s; }
 
-  /* ── RESPONSIVE FIXES ── */
-  @media (max-width: 768px) {
-    /* Header/Hero */
-    nav { flex-direction: column; gap: 1rem; text-align: center; }
-    .nav-links { gap: 1rem; flex-wrap: wrap; justify-content: center; }
-    .hero-subtitle { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+  /* ── RESPONSIVE ── */
+  @media (max-width: 980px) {
+    .project-card.featured { grid-template-columns: 1fr; }
+    .project-card { grid-column: span 12; }
+    .skills-columns { grid-template-columns: 1fr; }
+    .exp-card.has-cert { grid-template-columns: 1fr; }
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .hero-stats { grid-template-columns: repeat(2, 1fr); width: 100%; }
+  }
 
-    /* Layout Grids */
-    #about, #experience, #photo, #design { padding: 5rem 5vw; }
-    #about { grid-template-columns: 1fr; gap: 3rem; }
-    .about-photo-wrap { display: flex; justify-content: center; }
-    
-    /* Ensuring sections stack correctly instead of squishing */
-    .skills-grid { grid-template-columns: 1fr; }
+  @media (max-width: 720px) {
+    nav { flex-direction: column; gap: 0.75rem; padding: 1rem 5vw; }
+    .nav-links { gap: 1.15rem; flex-wrap: wrap; justify-content: center; }
+    .nav-year { display: none; }
+    #hero { padding: 3.5rem 5vw 3rem; min-height: auto; }
+    .hero-scroll { display: none; }
+    .section-pad { padding: 4.5rem 5vw; }
     .exp-grid { grid-template-columns: 1fr; }
-    .photo-grid { grid-template-columns: 1fr; } 
-    
-    /* Design Section Fix */
-    .design-showcase { padding: 1.5rem; }
-    .design-mockup { 
-      grid-template-columns: 1fr; /* Stack images on mobile */
-      grid-template-rows: auto; 
-    }
-    
-    /* Footer */
-    footer { flex-direction: column; gap: 2rem; align-items: center; text-align: center; }
-    .footer-right { text-align: center; }
+    .exp-card.has-cert,
+    .exp-card.span-2 { grid-column: span 1; }
+    .about-facts { grid-template-columns: 1fr; }
+    .poster-grid, .photo-grid { grid-template-columns: 1fr; }
+    .bar-row { grid-template-columns: 105px 1fr 48px; }
+    .footer-inner { flex-direction: column; align-items: center; text-align: center; }
+    .footer-right { text-align: center; align-items: center; }
+    .footer-links { justify-content: center; }
+    .modal-dialog { padding: 1.5rem; }
   }
 </style>
 </head>
@@ -686,174 +1510,815 @@
 
 <!-- NAV -->
 <nav>
-  <div class="nav-logo">John Edward</div>
+  <a href="#hero" class="nav-logo">John Edward</a>
   <ul class="nav-links">
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Kepanitiaan</a></li>
     <li><a href="#about">About</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#photo">Photo</a></li>
-    <li><a href="#design">Design</a></li>
+    <li><a href="#creative">Creative</a></li>
   </ul>
-  <div class="nav-year">Portfolio 2026</div>
+  <div class="nav-year">Portfolio · 2026</div>
 </nav>
 
 <!-- HERO -->
 <section id="hero">
   <div class="hero-lines"></div>
-  <div class="hero-tag">Computer Science</div>
-  <div class="hero-title">
-    PORTO
-    <span class="outline">FOLIO</span>
+  <div class="hero-inner">
+    <div class="hero-tag">Computer Science · AI & Software</div>
+    <h1 class="hero-title">
+      PORTO
+      <span class="outline">FOLIO</span>
+    </h1>
+    <div class="hero-bottom">
+      <div class="hero-desc-group">
+        <p class="hero-desc">
+          <strong>John Edward Simanjuntak</strong> — mahasiswa Ilmu Komputer di UPN &ldquo;Veteran&rdquo; Jawa Timur yang berfokus membangun solusi <strong>Machine Learning</strong>, <strong>Deep Learning (NLP &amp; Computer Vision)</strong>, dan <strong>Backend AI API</strong>.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">Lihat Proyek IT ↓</a>
+          <a href="#experience" class="btn btn-secondary">Pengalaman Kepanitiaan</a>
+        </div>
+        <div class="hero-socials" aria-label="Tautan kontak dan profil">
+          <a class="social-link" href="https://github.com/johnedwardd" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.68.8.56C20.21 21.39 23.5 17.08 23.5 12 23.5 5.65 18.35.5 12 .5z"/></svg>
+            <span>github.com/johnedwardd</span>
+          </a>
+          <a class="social-link" href="https://www.linkedin.com/in/johnedwardsimanjuntak/" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.72V1.72C24 .77 23.21 0 22.23 0z"/></svg>
+            <span>LinkedIn</span>
+          </a>
+          <a class="social-link" href="mailto:sjohnedward54@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <span>sjohnedward54@gmail.com</span>
+          </a>
+        </div>
+      </div>
+      <div class="hero-stats" aria-label="Ringkasan capaian">
+        <div class="stat-box">
+          <div class="stat-value">03</div>
+          <div class="stat-label">Proyek AI &amp; ML</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value">96.7%</div>
+          <div class="stat-label">Akurasi CNN Test</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value">92</div>
+          <div class="stat-label">Pytest Lulus</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value">04</div>
+          <div class="stat-label">Kepanitiaan</div>
+        </div>
+      </div>
+    </div>
   </div>
-  <div class="hero-subtitle">
-    <p>currently studying at UPN "Veteran" Jawa Timur.</p>
-    <a href="#about" class="hero-cta">Explore Work</a>
-  </div>
-  <div class="hero-scroll">
+  <div class="hero-scroll" aria-hidden="true">
     <div class="scroll-line"></div>
     Scroll
   </div>
 </section>
 
-<!-- ABOUT -->
-<section id="about">
-  <div class="about-photo-wrap reveal">
-    <div class="about-photo-frame">
-      <div class="photo-placeholder">
-        <div class="photo-icon">
-            <img src="fotoku.jpeg" alt="John Edward">
+<!-- PROJECTS -->
+<section id="projects" class="section-pad">
+  <div class="container">
+    <div class="sec-header reveal">
+      <div class="sec-eyebrow">01 / Selected Engineering Work</div>
+      <h2 class="sec-heading">IT &amp; AI Projects</h2>
+      <p class="sec-sub">Kumpulan proyek teknis di bidang prediksi permintaan, Natural Language Processing, dan Computer Vision — lengkap dengan hasil evaluasi dan arsitektur.</p>
+      <div class="sec-line"></div>
+    </div>
+
+    <div class="filter-bar reveal reveal-delay-1" role="tablist" aria-label="Filter proyek">
+      <button class="filter-btn active" data-filter="all" type="button">Semua (3)</button>
+      <button class="filter-btn" data-filter="backend" type="button">AI &amp; Backend</button>
+      <button class="filter-btn" data-filter="nlp" type="button">NLP</button>
+      <button class="filter-btn" data-filter="cv" type="button">Computer Vision</button>
+    </div>
+
+    <div class="projects-grid">
+      <!-- PROJECT 1: WARKOP SEGORO 401 -->
+      <article class="project-card featured reveal" data-category="backend">
+        <div class="project-main">
+          <div class="project-meta-top">
+            <span class="project-idx">Project 01 · Capstone Asah 2026 · Tim A26-CS253</span>
+            <span class="status-badge">92/92 Pytest Lulus</span>
+          </div>
+          <h3 class="project-title">Layanan AI — Kasir Pintar Warkop Segoro 401</h3>
+          <div class="project-subtitle">Modul AI Engineer · Forecasting, Stock Advisor &amp; GenAI Insight API</div>
+          <p class="project-desc">
+            Layanan backend AI berbasis <strong>FastAPI</strong> (container-ready dengan Docker) untuk membantu pemilik UMKM memutuskan belanja stok berbasis data. Menggabungkan prediksi permintaan 3 hari per menu menggunakan <strong>LightGBM target relatif</strong>, Smart Stock Advisor berbasis aturan deterministik, dan narasi bisnis berbahasa Indonesia dengan Gemini API yang dilengkapi validator angka anti-halusinasi.
+          </p>
+          <div class="metrics-row">
+            <div class="metric-pill">
+              <div class="metric-val">9.13</div>
+              <div class="metric-lbl">Test MAE (unit/3h)</div>
+            </div>
+            <div class="metric-pill">
+              <div class="metric-val">11.70</div>
+              <div class="metric-lbl">Test RMSE</div>
+            </div>
+            <div class="metric-pill">
+              <div class="metric-val">17.8%</div>
+              <div class="metric-lbl">WAPE</div>
+            </div>
+            <div class="metric-pill">
+              <div class="metric-val">-16.3%</div>
+              <div class="metric-lbl">MAE vs Baseline DS</div>
+            </div>
+          </div>
+          <div class="tag-list">
+            <span class="tag">Python</span>
+            <span class="tag">FastAPI</span>
+            <span class="tag">LightGBM</span>
+            <span class="tag">scikit-learn</span>
+            <span class="tag">Pydantic</span>
+            <span class="tag">Gemini API</span>
+            <span class="tag">Docker</span>
+            <span class="tag">Pytest</span>
+          </div>
+          <div class="project-footer">
+            <button class="detail-btn" data-modal="warkop" type="button">Detail Teknis &amp; Metrik →</button>
+            <span class="project-note-inline">* Data simulasi · 30 menu × 181 hari</span>
+          </div>
+        </div>
+
+        <div class="viz-panel">
+          <div class="viz-head">
+            <span class="viz-title">Perbandingan Test MAE (Lebih Rendah = Baik)</span>
+            <span class="viz-unit">n = 1.020 baris</span>
+          </div>
+          <div class="bar-chart">
+            <div class="bar-row">
+              <span class="bar-name">Baseline DS (roll-7)</span>
+              <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
+              <span class="bar-val">10.91</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-name">Baseline 14 hari</span>
+              <div class="bar-track"><div class="bar-fill" style="width:91.2%"></div></div>
+              <span class="bar-val">9.95</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-name">Ridge DS Replikasi</span>
+              <div class="bar-track"><div class="bar-fill" style="width:87.4%"></div></div>
+              <span class="bar-val">9.53</span>
+            </div>
+            <div class="bar-row best">
+              <span class="bar-name">LightGBM Store ★</span>
+              <div class="bar-track"><div class="bar-fill" style="width:83.7%"></div></div>
+              <span class="bar-val">9.13</span>
+            </div>
+          </div>
+          <div class="arch-flow" aria-label="Arsitektur API">
+            <span class="arch-node">Backend FS</span>
+            <span class="arch-arrow">→</span>
+            <span class="arch-node">X-API-Key</span>
+            <span class="arch-arrow">→</span>
+            <span class="arch-node">FastAPI</span>
+            <span class="arch-arrow">→</span>
+            <span class="arch-node">/predict · /recommend · /insight</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROJECT 2: GOJEK SENTIMENT ANALYSIS -->
+      <article class="project-card reveal reveal-delay-1" data-category="nlp">
+        <div class="project-main">
+          <div class="project-meta-top">
+            <span class="project-idx">Project 02 · NLP &amp; Deep Learning</span>
+            <span class="status-badge">Best: 90.42% Acc</span>
+          </div>
+          <h3 class="project-title">Analisis Sentimen Ulasan Gojek (GoTo)</h3>
+          <div class="project-subtitle">Scraping Play Store · InSet Lexicon · 3 Skema Pemodelan</div>
+          <p class="project-desc">
+            Pipeline NLP end-to-end terhadap ulasan aplikasi Gojek di Google Play Store (<code style="font-family:var(--mono);font-size:0.86em;">com.gojek.app</code>). Mencakup scraping, normalisasi slang bahasa Indonesia, stemming Sastrawi, pelabelan lexicon InSet, hingga perbandingan 3 skema: SVM, Logistic Regression, dan Bidirectional LSTM.
+          </p>
+          <div class="metrics-row">
+            <div class="metric-pill">
+              <div class="metric-val">14.401</div>
+              <div class="metric-lbl">Ulasan Bersih</div>
+            </div>
+            <div class="metric-pill">
+              <div class="metric-val">90.42%</div>
+              <div class="metric-lbl">BiLSTM Test Acc</div>
+            </div>
+            <div class="metric-pill">
+              <div class="metric-val">3.4%</div>
+              <div class="metric-lbl">Selisih Train/Test</div>
+            </div>
+          </div>
+          <div class="tag-list">
+            <span class="tag">TensorFlow</span>
+            <span class="tag">BiLSTM</span>
+            <span class="tag">TF-IDF</span>
+            <span class="tag">SVM</span>
+            <span class="tag">Sastrawi</span>
+            <span class="tag">InSet</span>
+          </div>
+        </div>
+
+        <div class="viz-panel">
+          <div class="viz-head">
+            <span class="viz-title">Akurasi Pengujian 3 Skema</span>
+            <span class="viz-unit">3 kelas sentimen</span>
+          </div>
+          <div class="bar-chart">
+            <div class="bar-row">
+              <span class="bar-name">LogReg (70/30)</span>
+              <div class="bar-track"><div class="bar-fill" style="width:85.26%"></div></div>
+              <span class="bar-val">85.26%</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-name">SVM (80/20)</span>
+              <div class="bar-track"><div class="bar-fill" style="width:88.06%"></div></div>
+              <span class="bar-val">88.06%</span>
+            </div>
+            <div class="bar-row best">
+              <span class="bar-name">BiLSTM (80/20) ★</span>
+              <div class="bar-track"><div class="bar-fill" style="width:90.42%"></div></div>
+              <span class="bar-val">90.42%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-footer">
+          <button class="detail-btn" data-modal="gojek" type="button">Detail Teknis &amp; Evaluasi →</button>
+          <span class="project-note-inline">Google Play · 15.323 scraped</span>
+        </div>
+      </article>
+
+      <!-- PROJECT 3: ANIMALS-10 CNN -->
+      <article class="project-card reveal reveal-delay-2" data-category="cv">
+        <div class="project-main">
+          <div class="project-meta-top">
+            <span class="project-idx">Project 03 · Beasiswa ASAH · Deep Learning</span>
+            <span class="status-badge">Test: 96.72% Acc</span>
+          </div>
+          <h3 class="project-title">Klasifikasi Gambar Hewan (Animals-10)</h3>
+          <div class="project-subtitle">MobileNetV2 Transfer Learning · Multi-Format Deployment</div>
+          <p class="project-desc">
+            Model CNN untuk klasifikasi 10 kelas hewan pada 26.179 gambar dataset Animals-10 (Kaggle). Memanfaatkan transfer learning <strong>MobileNetV2</strong> dengan tambahan lapisan Conv2D/MaxPooling2D, augmentasi train-set, <em>class weighting</em>, serta ekspor siap pakai ke web dan perangkat mobile.
+          </p>
+          <div class="metrics-row">
+            <div class="metric-pill">
+              <div class="metric-val">26.179</div>
+              <div class="metric-lbl">Total Gambar</div>
+            </div>
+            <div class="metric-pill">
+              <div class="metric-val">96.72%</div>
+              <div class="metric-lbl">Test Accuracy</div>
+            </div>
+            <div class="metric-pill">
+              <div class="metric-val">10</div>
+              <div class="metric-lbl">Kelas Hewan</div>
+            </div>
+          </div>
+          <div class="tag-list">
+            <span class="tag">TensorFlow 2.21</span>
+            <span class="tag">MobileNetV2</span>
+            <span class="tag">TF-Lite</span>
+            <span class="tag">TF.js</span>
+            <span class="tag">SavedModel</span>
+            <span class="tag">KaggleHub</span>
+          </div>
+        </div>
+
+        <div class="viz-panel">
+          <div class="viz-head">
+            <span class="viz-title">Performa Model per Split (Stratified 80/10/10)</span>
+            <span class="viz-unit">224×224 RGB</span>
+          </div>
+          <div class="bar-chart">
+            <div class="bar-row">
+              <span class="bar-name">Train (20.938)</span>
+              <div class="bar-track"><div class="bar-fill" style="width:98.03%"></div></div>
+              <span class="bar-val">98.03%</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-name">Val (2.618)</span>
+              <div class="bar-track"><div class="bar-fill" style="width:96.60%"></div></div>
+              <span class="bar-val">96.60%</span>
+            </div>
+            <div class="bar-row best">
+              <span class="bar-name">Test (2.623) ★</span>
+              <div class="bar-track"><div class="bar-fill" style="width:96.72%"></div></div>
+              <span class="bar-val">96.72%</span>
+            </div>
+          </div>
+          <div class="format-chips">
+            <div class="fmt-chip"><strong>SavedModel</strong><span>Python / Server</span></div>
+            <div class="fmt-chip"><strong>TF-Lite</strong><span>~5.5 MB Mobile</span></div>
+            <div class="fmt-chip"><strong>TF.js</strong><span>~20.8 MB Web</span></div>
+          </div>
+        </div>
+
+        <div class="project-footer">
+          <button class="detail-btn" data-modal="animals" type="button">Detail Teknis &amp; Arsitektur →</button>
+          <span class="project-note-inline">ASAH Deep Learning Submission</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="section-pad">
+  <div class="container">
+    <div class="sec-header reveal">
+      <div class="sec-eyebrow">02 / Technical Stack &amp; Tools</div>
+      <h2 class="sec-heading">Skills &amp; Stack</h2>
+      <div class="sec-line"></div>
+    </div>
+
+    <div class="skills-columns">
+      <div class="skill-group reveal reveal-delay-1">
+        <div class="skill-group-num">STACK_01</div>
+        <h3 class="skill-group-title">AI &amp; Data Science</h3>
+        <p class="skill-group-desc">Pengolahan data, pemodelan tabular &amp; deret waktu, NLP bahasa Indonesia, serta computer vision.</p>
+        <div class="skill-chip-wrap">
+          <span class="skill-chip">Python</span>
+          <span class="skill-chip">TensorFlow / Keras</span>
+          <span class="skill-chip">LightGBM</span>
+          <span class="skill-chip">scikit-learn</span>
+          <span class="skill-chip">MobileNetV2</span>
+          <span class="skill-chip">BiLSTM</span>
+          <span class="skill-chip">Pandas &amp; NumPy</span>
+          <span class="skill-chip">TF-IDF &amp; SVM</span>
+          <span class="skill-chip">Sastrawi (NLP)</span>
+          <span class="skill-chip">Matplotlib &amp; Seaborn</span>
+        </div>
+      </div>
+
+      <div class="skill-group reveal reveal-delay-2">
+        <div class="skill-group-num">STACK_02</div>
+        <h3 class="skill-group-title">Backend &amp; Deployment</h3>
+        <p class="skill-group-desc">Membungkus model menjadi REST API teruji, integrasi LLM dengan guardrail, dan ekspor model lintas platform.</p>
+        <div class="skill-chip-wrap">
+          <span class="skill-chip">FastAPI</span>
+          <span class="skill-chip">REST API Design</span>
+          <span class="skill-chip">Pydantic</span>
+          <span class="skill-chip">Gemini API</span>
+          <span class="skill-chip">Docker</span>
+          <span class="skill-chip">Pytest</span>
+          <span class="skill-chip">TF-Lite</span>
+          <span class="skill-chip">TensorFlow.js</span>
+          <span class="skill-chip">Git &amp; GitHub</span>
+          <span class="skill-chip">HTML / CSS / JS</span>
+        </div>
+      </div>
+
+      <div class="skill-group reveal reveal-delay-3">
+        <div class="skill-group-num">STACK_03</div>
+        <h3 class="skill-group-title">Creative &amp; Multimedia</h3>
+        <p class="skill-group-desc">Latar belakang desain grafis, dokumentasi acara, dan produksi konten visual untuk kepanitiaan maupun proyek.</p>
+        <div class="skill-chip-wrap">
+          <span class="skill-chip">Figma</span>
+          <span class="skill-chip">Canva</span>
+          <span class="skill-chip">Adobe Photoshop</span>
+          <span class="skill-chip">CapCut</span>
+          <span class="skill-chip">Poster &amp; Layout</span>
+          <span class="skill-chip">Photography</span>
+          <span class="skill-chip">Acoustic Guitar</span>
         </div>
       </div>
     </div>
-    <div class="about-tag-float">Designer<br>& Illustrator</div>
   </div>
+</section>
 
-  <div class="reveal reveal-delay-1">
-    <div class="about-label">About Me</div>
-    <div class="about-name">John<br>Edward<br>Simanjuntak</div>
-    <p class="about-bio">
-      Hi, I'm Edward From Sibolga, currently pursuing a degree in Computer Science at Universitas Pembangunan Nasional "Veteran" Jawa Timur.
-    </p>
-    <div class="skills-grid">
-      <div class="skill-item">
-        <div class="skill-name">Photoshop</div>
-        <div class="skill-bar-wrap"><div class="skill-bar" style="width:60%;animation-delay:0.3s"></div></div>
-        <div class="skill-pct">60%</div>
+<!-- EXPERIENCE / KEPANITIAAN -->
+<section id="experience" class="section-pad">
+  <div class="container">
+    <div class="sec-header reveal">
+      <div class="sec-eyebrow">03 / Leadership &amp; Committee</div>
+      <h2 class="sec-heading">Kepanitiaan</h2>
+      <p class="sec-sub">Pengalaman aktif berorganisasi, melayani, dan berkolaborasi dalam berbagai kegiatan di lingkungan UKKK UPN &ldquo;Veteran&rdquo; Jawa Timur.</p>
+      <div class="sec-line"></div>
+    </div>
+
+    <div class="exp-grid">
+      <!-- OMKB 2026 WITH CERTIFICATE -->
+      <article class="exp-card has-cert reveal">
+        <div class="exp-body">
+          <div class="exp-top">
+            <span class="exp-year">2026</span>
+            <span class="exp-role-badge">Anggota Divisi PDD</span>
+          </div>
+          <h3 class="exp-title">OMKB 2026</h3>
+          <div class="exp-org">UKKK UPN &ldquo;Veteran&rdquo; Jawa Timur</div>
+          <p class="exp-desc">
+            Berperan sebagai Anggota Divisi Publikasi, Dekorasi, dan Dokumentasi (PDD) pada kegiatan Orientasi Mahasiswa Kristen Baru (OMKB) 2026 yang diselenggarakan tanggal 25–27 September 2026 di Bukit Doa Immanuel Prigen.
+          </p>
+          <div class="exp-ref">Sertifikat Resmi: 736/OMKB/UKKK/UPN/X/2026</div>
+        </div>
+        <button class="cert-thumb-btn" type="button" data-lightbox="sertifikat-omkb-2026.png" data-caption="Sertifikat OMKB 2026 — Anggota Divisi PDD (736/OMKB/UKKK/UPN/X/2026)">
+          <img src="sertifikat-omkb-2026.png" alt="Sertifikat OMKB 2026 John Edward Simanjuntak sebagai Anggota Divisi PDD">
+          <span class="cert-overlay">Perbesar Sertifikat ↗</span>
+        </button>
+      </article>
+
+      <!-- NATAL 2026 -->
+      <article class="exp-card reveal reveal-delay-1">
+        <div class="exp-top">
+          <span class="exp-year">2026</span>
+          <span class="exp-role-badge">Divisi Musik</span>
+        </div>
+        <h3 class="exp-title">Natal 2026</h3>
+        <div class="exp-org">UKKK UPN &ldquo;Veteran&rdquo; Jawa Timur</div>
+        <p class="exp-desc">
+          Terlibat dalam Divisi Musik untuk mempersiapkan dan mendukung kebutuhan pengiringan musik pada rangkaian perayaan Natal 2026.
+        </p>
+      </article>
+
+      <!-- OMKB 2025 -->
+      <article class="exp-card reveal reveal-delay-2">
+        <div class="exp-top">
+          <span class="exp-year">2025</span>
+          <span class="exp-role-badge">Senior Pendamping</span>
+        </div>
+        <h3 class="exp-title">OMKB 2025</h3>
+        <div class="exp-org">UKKK UPN &ldquo;Veteran&rdquo; Jawa Timur</div>
+        <p class="exp-desc">
+          Bertugas sebagai Senior Pendamping yang membimbing dan mendampingi peserta mahasiswa baru selama rangkaian kegiatan Orientasi Mahasiswa Kristen Baru 2025.
+        </p>
+      </article>
+
+      <!-- MUSIK BAKSOS -->
+      <article class="exp-card span-2 reveal reveal-delay-1">
+        <div class="exp-top">
+          <span class="exp-year">UK3</span>
+          <span class="exp-role-badge">Gitaris</span>
+        </div>
+        <h3 class="exp-title">Musik Baksos</h3>
+        <div class="exp-org">UKKK UPN &ldquo;Veteran&rdquo; Jawa Timur</div>
+        <p class="exp-desc">
+          Berkontribusi sebagai gitaris dalam tim musik pengiring pada kegiatan Bakti Sosial (Baksos) UK3.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section-pad">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-photo-wrap reveal">
+        <div class="about-photo-frame">
+          <img src="fotoku.jpeg" alt="John Edward Simanjuntak">
+        </div>
+        <div class="about-tag-float">AI &amp; Software<br>CS Student</div>
       </div>
-      <div class="skill-item">
-        <div class="skill-name">CapCut</div>
-        <div class="skill-bar-wrap"><div class="skill-bar" style="width:60%;animation-delay:0.4s"></div></div>
-        <div class="skill-pct">60%</div>
-      </div>
-      <div class="skill-item">
-        <div class="skill-name">Canva</div>
-        <div class="skill-bar-wrap"><div class="skill-bar" style="width:80%;animation-delay:0.5s"></div></div>
-        <div class="skill-pct">80%</div>
-      </div>
-      <div class="skill-item">
-        <div class="skill-name">Figma</div>
-        <div class="skill-bar-wrap"><div class="skill-bar" style="width:80%;animation-delay:0.5s"></div></div>
-        <div class="skill-pct">80%</div>
+
+      <div class="reveal reveal-delay-1">
+        <div class="about-label">04 / About Me</div>
+        <h2 class="about-name">John Edward<br>Simanjuntak</h2>
+        <p class="about-bio">
+          Halo, saya Edward dari Sibolga — saat ini menempuh studi Ilmu Komputer di Universitas Pembangunan Nasional &ldquo;Veteran&rdquo; Jawa Timur. Saya tertarik mengubah data dan model Machine Learning menjadi aplikasi nyata yang teruji, mulai dari peramalan permintaan UMKM, analisis sentimen teks bahasa Indonesia, hingga klasifikasi citra. Di luar dunia kode, saya aktif di kepanitiaan kampus pada bidang dokumentasi visual, pendampingan mahasiswa, dan musik.
+        </p>
+        <div class="about-facts">
+          <div class="fact-card">
+            <div class="fact-k">Asal</div>
+            <div class="fact-v">Sibolga, Sumut</div>
+          </div>
+          <div class="fact-card">
+            <div class="fact-k">Kampus</div>
+            <div class="fact-v">UPN &ldquo;Veteran&rdquo; Jatim</div>
+          </div>
+          <div class="fact-card">
+            <div class="fact-k">Fokus Utama</div>
+            <div class="fact-v">AI, ML &amp; Backend</div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- EXPERIENCE -->
-<section id="experience">
-  <div class="sec-heading reveal">Experience</div>
-  <div class="sec-line reveal reveal-delay-1"></div>
-
-  <div class="exp-grid">
-    <div class="exp-card reveal reveal-delay-1">
-      <div class="exp-title">OMKB 2025</div>
-      <div class="exp-org">UK3</div>
-      <p class="exp-desc">Menjadi Senior Pendamping</p>
-      <div class="exp-divider"></div>
+<!-- CREATIVE ARCHIVE (DESIGN & PHOTO) -->
+<section id="creative" class="section-pad">
+  <div class="container">
+    <div class="sec-header reveal">
+      <div class="sec-eyebrow">05 / Creative Archive</div>
+      <h2 class="sec-heading">Design &amp; Photo</h2>
+      <p class="sec-sub">Arsip karya poster dan fotografi yang melengkapi latar belakang visual saya.</p>
+      <div class="sec-line"></div>
     </div>
 
-    <div class="exp-card reveal reveal-delay-2">
-      <div class="exp-title">Musik Baksos</div>
-      <div class="exp-org">UK3</div>
-      <p class="exp-desc">Jadi Gitaris pada Event Baksos</p>
-      <div class="exp-divider"></div>
-    </div>
-  </div>
-</section>
+    <div class="creative-block reveal reveal-delay-1">
+      <div class="creative-tabs" role="tablist" aria-label="Kategori arsip kreatif">
+        <button class="filter-btn active" data-creative="posters" type="button">Poster Design (3)</button>
+        <button class="filter-btn" data-creative="photos" type="button">Photography (3)</button>
+      </div>
 
-<!-- PHOTO -->
-<section id="photo">
-    <div class="sec-heading reveal">Photo</div>
-    <div class="sec-line reveal reveal-delay-1"></div>
+      <div class="creative-panel active" id="panel-posters">
+        <div class="poster-grid">
+          <button class="gallery-item poster" type="button" data-lightbox="poster1.jpg" data-caption="Poster Design — Cilok Mantap">
+            <img src="poster1.jpg" alt="Poster Cilok Mantap">
+          </button>
+          <button class="gallery-item poster" type="button" data-lightbox="poster2.jpg" data-caption="Poster Design — Hope">
+            <img src="poster2.jpg" alt="Poster Hope">
+          </button>
+          <button class="gallery-item poster" type="button" data-lightbox="poster3.jpg" data-caption="Poster Design — Artwork">
+            <img src="poster3.jpg" alt="Poster Artwork">
+          </button>
+        </div>
+      </div>
 
-    <div class="photo-grid reveal reveal-delay-2">
-    <div class="photo-card">
-      <img src="foto1.jpeg" alt="Kuil">
-    </div>
-    <div class="photo-card">
-      <img src="foto2.jpeg" alt="">
-    </div>
-    <div class="photo-card">
-      <img src="foto3.jpeg" alt="">
-    </div>
-    </div>
-</section>
-
-<!-- DESIGN -->
-<section id="design">
-  <div class="sec-heading reveal">Design</div>
-  <div class="sec-line reveal reveal-delay-1"></div>
-
-  <div class="design-showcase reveal reveal-delay-2">
-    <div class="design-info">
-    <div class="design-mockup">
-    <div class="mockup-card">
-      <img src="poster1.jpg" style="width:100%; height:100%; object-fit:cover;" alt="Cilok Mantap">
-    </div>
-    <div class="mockup-card featured">
-      <img src="poster2.jpg" style="width:100%; height:100%; object-fit:cover;" alt="Hope">
-    </div>
-    <div class="mockup-card featured">
-      <img src="poster3.jpg" style="width: 100%; height:100%; object-fit:cover;" alt="">
-    </div>
-    </div>
+      <div class="creative-panel" id="panel-photos">
+        <div class="photo-grid">
+          <button class="gallery-item photo" type="button" data-lightbox="foto1.jpeg" data-caption="Photography — Kuil">
+            <img src="foto1.jpeg" alt="Foto Kuil">
+          </button>
+          <button class="gallery-item photo" type="button" data-lightbox="foto2.jpeg" data-caption="Photography — Dokumentasi 02">
+            <img src="foto2.jpeg" alt="Foto Dokumentasi 2">
+          </button>
+          <button class="gallery-item photo" type="button" data-lightbox="foto3.jpeg" data-caption="Photography — Dokumentasi 03">
+            <img src="foto3.jpeg" alt="Foto Dokumentasi 3">
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- FOOTER -->
 <footer>
-  <div>
-    <div class="footer-name">John Edward<br>Simanjuntak</div>
-  </div>
-  <div class="footer-right">
-    <div class="footer-ig">Instagram: <span>@johnedwardddd</span></div>
-    <div class="footer-copy">Portfolio 2026 · Computer Science</div>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-name">John Edward<br>Simanjuntak</div>
+    </div>
+    <div class="footer-right">
+      <div class="footer-links">
+        <div class="footer-ig">Email: <a href="mailto:sjohnedward54@gmail.com">sjohnedward54@gmail.com</a></div>
+        <div class="footer-ig">GitHub: <a href="https://github.com/johnedwardd" target="_blank" rel="noopener noreferrer">@johnedwardd</a></div>
+        <div class="footer-ig">LinkedIn: <a href="https://www.linkedin.com/in/johnedwardsimanjuntak/" target="_blank" rel="noopener noreferrer">johnedwardsimanjuntak</a></div>
+        <div class="footer-ig">IG: <a href="https://instagram.com/johnedwardddd" target="_blank" rel="noopener noreferrer">@johnedwardddd</a></div>
+      </div>
+      <div class="footer-copy">Portfolio 2026 · Computer Science · AI &amp; Software</div>
+    </div>
   </div>
 </footer>
 
+<!-- PROJECT DETAIL MODAL -->
+<div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-dialog">
+    <button class="modal-close" id="projectModalClose" type="button" aria-label="Tutup detail">&times;</button>
+    <div class="modal-eyebrow" id="modalEyebrow"></div>
+    <h3 class="modal-title" id="modalTitle"></h3>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<!-- LIGHTBOX MODAL -->
+<div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Pratinjau gambar">
+  <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Tutup gambar">&times;</button>
+  <div class="lightbox-content">
+    <img id="lightboxImg" src="" alt="">
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+</div>
+
 <script>
+  // Project modal detailed data (verified from project READMEs, metrics.json, & notebook outputs)
+  const PROJECT_DETAILS = {
+    warkop: {
+      eyebrow: 'Project 01 · Capstone Asah 2026 · Tim A26-CS253',
+      title: 'Layanan AI — Kasir Pintar Warkop Segoro 401',
+      html: `
+        <p style="color:var(--text-muted);font-weight:300;">
+          Modul AI Engineer yang dirancang untuk pemilik UMKM Warkop Segoro 401 agar keputusan belanja stok beralih dari pencatatan kertas manual ke rekomendasi berbasis data.
+        </p>
+        <div class="modal-section">
+          <h4>Arsitektur &amp; Fitur Utama</h4>
+          <ul>
+            <li><strong>REST API (FastAPI + X-API-Key):</strong> tiga endpoint utama — <code>/predict</code> (estimasi 3 hari per menu), <code>/recommend</code> (model + Smart Stock Advisor berbasis aturan), dan <code>/insight</code> (narasi bisnis Gemini API).</li>
+            <li><strong>Single Code Path (<code>app/features.py</code>):</strong> kode rekayasa fitur identik antara training dan serving untuk mencegah <em>train/serve skew</em>.</li>
+            <li><strong>Target Rasio Relatif + Fitur Sadar-Toko:</strong> mengatasi <em>drift</em> data simulasi (±2,1× dari Jan ke Jun) sehingga model pohon tetap mampu mengikuti perubahan level permintaan.</li>
+            <li><strong>Guardrail Generative AI:</strong> narasi dari Gemini divalidasi kesesuaian angkanya; bila respons tidak valid/gagal, sistem otomatis beralih ke fallback deterministik.</li>
+            <li><strong>Siap Deploy &amp; Teruji:</strong> Dockerfile tersedia, plus <strong>92 lulus / 0 gagal</strong> pada pengujian otomatis <code>pytest</code>.</li>
+          </ul>
+        </div>
+        <div class="modal-section">
+          <h4>Evaluasi Model (Test Kronologis, n = 1.020 baris)</h4>
+          <div class="modal-table-wrap">
+            <table class="modal-table">
+              <thead>
+                <tr>
+                  <th>Model / Konfigurasi</th>
+                  <th class="num">CV MAE</th>
+                  <th class="num">Test MAE</th>
+                  <th class="num">Test RMSE</th>
+                  <th class="num">WAPE</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Baseline DS: 3 × rolling-7</td><td class="num">9.60</td><td class="num">10.91</td><td class="num">14.25</td><td class="num">21.3%</td></tr>
+                <tr><td>Baseline: 3 × rata-rata 14 hari</td><td class="num">9.11</td><td class="num">9.95</td><td class="num">13.17</td><td class="num">19.4%</td></tr>
+                <tr><td>Ridge DS dry-run (replikasi)</td><td class="num">8.96</td><td class="num">9.53</td><td class="num">12.45</td><td class="num">18.6%</td></tr>
+                <tr><td>LightGBM target absolut (menu)</td><td class="num">-</td><td class="num">10.24</td><td class="num">13.68</td><td class="num">20.0%</td></tr>
+                <tr class="highlight"><td>LightGBM target relatif (menu+toko) ★</td><td class="num">7.83</td><td class="num">9.13</td><td class="num">11.70</td><td class="num">17.8%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="modal-caveat">
+          <strong>Catatan transparansi:</strong> Seluruh metrik menggunakan data simulasi Kaggle <em>Coffee Shop Sales</em> (<code>store_id = 5</code>, CC0, 181 hari × 30 menu = 5.430 baris) yang dipetakan ke 30 menu Warkop Segoro 401 — bukan transaksi riil.
+        </div>
+      `
+    },
+    gojek: {
+      eyebrow: 'Project 02 · NLP & Deep Learning',
+      title: 'Analisis Sentimen Ulasan Aplikasi Gojek (GoTo)',
+      html: `
+        <p style="color:var(--text-muted);font-weight:300;">
+          Eksperimen klasifikasi sentimen ulasan berbahasa Indonesia dari Google Play Store (<code>com.gojek.app</code>) secara menyeluruh mulai dari pengumpulan data hingga perbandingan model klasik dan deep learning.
+        </p>
+        <div class="modal-section">
+          <h4>Alur Pipeline</h4>
+          <ul>
+            <li><strong>Scraping (<code>scraping.py</code>):</strong> mengumpulkan <strong>15.323</strong> ulasan terbaru tanpa identitas pengguna (<code>content</code>, <code>score</code>, <code>at</code>).</li>
+            <li><strong>Pra-pemrosesan Teks:</strong> cleaning, case folding, normalisasi slang, tokenizing, stopword removal, dan stemming dengan <strong>Sastrawi</strong> → <strong>14.401</strong> data siap latih.</li>
+            <li><strong>Pelabelan Sentimen (Lexicon InSet):</strong> 3.609 kata positif &amp; 6.607 kata negatif → <strong>9.566 negatif</strong>, <strong>3.598 positif</strong>, <strong>1.237 netral</strong>.</li>
+            <li><strong>Eksplorasi &amp; Inference:</strong> visualisasi WordCloud per kelas serta uji inference pada kalimat ulasan baru.</li>
+          </ul>
+        </div>
+        <div class="modal-section">
+          <h4>Perbandingan 3 Skema Model</h4>
+          <div class="modal-table-wrap">
+            <table class="modal-table">
+              <thead>
+                <tr>
+                  <th>Skema Model</th>
+                  <th class="num">Train Acc</th>
+                  <th class="num">Test Acc</th>
+                  <th class="num">Selisih</th>
+                  <th class="num">Macro F1</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>TF-IDF + Logistic Regression (70/30)</td><td class="num">93.19%</td><td class="num">85.26%</td><td class="num">7.94%</td><td class="num">0.75</td></tr>
+                <tr><td>TF-IDF + SVM (80/20)</td><td class="num">97.76%</td><td class="num">88.06%</td><td class="num">9.70%</td><td class="num">0.77</td></tr>
+                <tr class="highlight"><td>Embedding + BiLSTM (80/20) ★</td><td class="num">93.85%</td><td class="num">90.42%</td><td class="num">3.43%</td><td class="num">0.79</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin-top:0.75rem;font-size:0.86rem;">
+            Detail F1 per kelas pada model terbaik (BiLSTM, 2.881 sampel uji): <strong>negatif 0.95</strong>, <strong>positif 0.88</strong>, <strong>netral 0.55</strong>.
+          </p>
+        </div>
+        <div class="modal-caveat">
+          <strong>Catatan evaluasi:</strong> Karena kelas <em>netral</em> jauh lebih sedikit (1.237 data) dan label berasal dari lexicon otomatis, skor F1 kelas netral lebih rendah dibanding negatif/positif — serta beberapa ulasan bernada positif dengan kata tertentu dapat terlabel berbeda oleh lexicon.
+        </div>
+      `
+    },
+    animals: {
+      eyebrow: 'Project 03 · Beasiswa ASAH · Deep Learning',
+      title: 'Klasifikasi Gambar Hewan (Animals-10) dengan CNN',
+      html: `
+        <p style="color:var(--text-muted);font-weight:300;">
+          Proyek deep learning computer vision menggunakan TensorFlow/Keras untuk mengklasifikasikan 10 jenis hewan dan mengekspor model ke tiga format deployment sekaligus.
+        </p>
+        <div class="modal-section">
+          <h4>Dataset &amp; Pembagian</h4>
+          <ul>
+            <li><strong>Sumber:</strong> Animals-10 (Kaggle) — total <strong>26.179 gambar</strong> pada <strong>10 kelas</strong>: <em>butterfly, cat, chicken, cow, dog, elephant, horse, sheep, spider, squirrel</em>.</li>
+            <li><strong>Stratified Split (80/10/10):</strong> 20.938 train · 2.618 validation · 2.623 test.</li>
+            <li><strong>Pra-pemrosesan:</strong> penyeragaman resolusi ke <code>224×224</code> RGB saat pemuatan data (tanpa resize permanen di disk).</li>
+          </ul>
+        </div>
+        <div class="modal-section">
+          <h4>Arsitektur &amp; Strategi Pelatihan</h4>
+          <ul>
+            <li><strong>Model:</strong> <code>Sequential</code> — <strong>MobileNetV2</strong> (transfer learning) + <code>Conv2D</code> + <code>MaxPooling2D</code>.</li>
+            <li><strong>Augmentasi (train set):</strong> flip horizontal, rotasi, zoom, dan kontras.</li>
+            <li><strong>Callbacks:</strong> <code>EarlyStopping</code>, <code>ReduceLROnPlateau</code>, <code>ModelCheckpoint</code>, dan custom <code>TargetAccuracy</code>.</li>
+            <li><strong>Penanganan Imbalance:</strong> menggunakan <code>class_weight</code> untuk ketimpangan jumlah gambar antar kelas.</li>
+          </ul>
+        </div>
+        <div class="modal-section">
+          <h4>Hasil &amp; Format Deployment</h4>
+          <div class="modal-table-wrap">
+            <table class="modal-table">
+              <thead>
+                <tr><th>Evaluasi / Artefak</th><th class="num">Nilai / Ukuran</th><th>Keterangan</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Train Accuracy</td><td class="num">98.03%</td><td>20.938 gambar</td></tr>
+                <tr><td>Validation Accuracy</td><td class="num">96.60%</td><td>2.618 gambar</td></tr>
+                <tr class="highlight"><td>Test Accuracy ★</td><td class="num">96.72%</td><td>2.623 gambar</td></tr>
+                <tr><td>SavedModel</td><td class="num">~43.8 MB</td><td><code>saved_model.pb</code> + variables</td></tr>
+                <tr><td>TF-Lite</td><td class="num">~5.5 MB</td><td><code>model.tflite</code> + <code>label.txt</code></td></tr>
+                <tr><td>TensorFlow.js</td><td class="num">~20.8 MB</td><td><code>model.json</code> + shard binary</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `
+    }
+  };
+
   // Scroll reveal
   const reveals = document.querySelectorAll('.reveal');
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('visible');
-      }
+      if (e.isIntersecting) e.target.classList.add('visible');
     });
-  }, { threshold: 0.1 });
+  }, { threshold: 0.12 });
   reveals.forEach(el => observer.observe(el));
 
-  // Skill bar animate on enter
-  const skillBars = document.querySelectorAll('.skill-bar');
-  const skillObserver = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.style.animation = 'growBar 1.2s ease forwards';
-        e.target.style.animationDelay = e.target.style.animationDelay || '0s';
+  // Project category filtering
+  const filterBtns = document.querySelectorAll('.filter-bar .filter-btn');
+  const projectCards = document.querySelectorAll('.project-card');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      projectCards.forEach(card => {
+        const match = filter === 'all' || card.dataset.category === filter;
+        card.classList.toggle('hidden', !match);
+        if (match) card.classList.add('visible');
+      });
+    });
+  });
+
+  // Creative archive tabs
+  const creativeBtns = document.querySelectorAll('[data-creative]');
+  creativeBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      creativeBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.creative-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('panel-' + btn.dataset.creative).classList.add('active');
+    });
+  });
+
+  // Project Detail Modal
+  const projectModal = document.getElementById('projectModal');
+  const modalEyebrow = document.getElementById('modalEyebrow');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalBody = document.getElementById('modalBody');
+
+  function openProjectModal(key) {
+    const data = PROJECT_DETAILS[key];
+    if (!data) return;
+    modalEyebrow.textContent = data.eyebrow;
+    modalTitle.textContent = data.title;
+    modalBody.innerHTML = data.html;
+    projectModal.classList.add('open');
+    document.body.classList.add('modal-open');
+  }
+
+  function closeModals() {
+    projectModal.classList.remove('open');
+    lightboxModal.classList.remove('open');
+    document.body.classList.remove('modal-open');
+  }
+
+  document.querySelectorAll('[data-modal]').forEach(btn => {
+    btn.addEventListener('click', () => openProjectModal(btn.dataset.modal));
+  });
+  document.getElementById('projectModalClose').addEventListener('click', closeModals);
+  projectModal.addEventListener('click', e => { if (e.target === projectModal) closeModals(); });
+
+  // Lightbox Modal (Certificate, Posters, Photos)
+  const lightboxModal = document.getElementById('lightboxModal');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxCaption = document.getElementById('lightboxCaption');
+
+  document.querySelectorAll('[data-lightbox]').forEach(el => {
+    el.addEventListener('click', () => {
+      lightboxImg.src = el.dataset.lightbox;
+      lightboxImg.alt = el.dataset.caption || '';
+      lightboxCaption.textContent = el.dataset.caption || '';
+      lightboxModal.classList.add('open');
+      document.body.classList.add('modal-open');
+    });
+  });
+  document.getElementById('lightboxClose').addEventListener('click', closeModals);
+  lightboxModal.addEventListener('click', e => { if (e.target === lightboxModal) closeModals(); });
+
+  // Keyboard Escape
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeModals();
+  });
+
+  // Active navigation highlight on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  const navObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.getAttribute('id');
+        navLinks.forEach(a => {
+          a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+        });
       }
     });
-  }, { threshold: 0.3 });
-  skillBars.forEach(b => skillObserver.observe(b));
+  }, { rootMargin: '-40% 0px -50% 0px' });
+  sections.forEach(sec => navObserver.observe(sec));
 </script>
 </body>
 </html>
