@@ -827,6 +827,154 @@
     letter-spacing: 0.06em;
   }
 
+  /* ── MODULE / ROLE LIST FOR FULL-STACK CARD ── */
+  .role-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+
+  .role-row {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    border-radius: 10px;
+    padding: 0.72rem 0.9rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.18rem;
+  }
+
+  .role-row strong {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .role-row span {
+    font-size: 0.82rem;
+    font-weight: 300;
+    color: var(--text-muted);
+    line-height: 1.45;
+  }
+
+  /* ── FIGMA EMBED PANEL ── */
+  .figma-embed-box {
+    position: relative;
+    width: 100%;
+    min-height: 310px;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background:
+      radial-gradient(ellipse 70% 60% at 20% 20%, rgba(255, 204, 77, 0.14), transparent 65%),
+      radial-gradient(ellipse 65% 65% at 85% 80%, rgba(59, 130, 246, 0.18), transparent 68%),
+      #0f172a;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .figma-placeholder {
+    padding: 1.65rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.85rem;
+  }
+
+  .figma-mock-screens {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .figma-phone {
+    width: 58px;
+    height: 112px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    background: linear-gradient(160deg, #1e293b 0%, #0b1120 100%);
+    padding: 0.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+  }
+
+  .figma-phone.center {
+    width: 68px;
+    height: 132px;
+    border-color: rgba(250, 204, 21, 0.58);
+  }
+
+  .figma-phone-bar {
+    height: 5px;
+    width: 55%;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.28);
+    margin: 0 auto 0.15rem;
+  }
+
+  .figma-phone-accent {
+    height: 22px;
+    border-radius: 5px;
+    background: linear-gradient(135deg, rgba(250, 204, 21, 0.72), rgba(245, 158, 11, 0.42));
+  }
+
+  .figma-phone-line {
+    height: 7px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.16);
+  }
+
+  .figma-phone-btn {
+    margin-top: auto;
+    height: 13px;
+    border-radius: 4px;
+    background: rgba(59, 130, 246, 0.75);
+  }
+
+  .figma-placeholder p {
+    font-size: 0.84rem;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.78);
+    max-width: 280px;
+    line-height: 1.5;
+  }
+
+  .figma-iframe {
+    width: 100%;
+    height: 360px;
+    border: 0;
+    display: block;
+    background: #111;
+  }
+
+  .figma-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .detail-btn.ghost {
+    background: transparent;
+    border-color: var(--border);
+    text-decoration: none;
+  }
+
+  .detail-btn.ghost:hover {
+    border-color: #fff;
+    background: #fff;
+    color: #080808;
+  }
+
   /* ── SKILLS ── */
   .skills-columns {
     display: grid;
@@ -1533,7 +1681,7 @@
     <div class="hero-bottom">
       <div class="hero-desc-group">
         <p class="hero-desc">
-          <strong>John Edward Simanjuntak</strong> — mahasiswa Ilmu Komputer di UPN &ldquo;Veteran&rdquo; Jawa Timur yang berfokus membangun solusi <strong>Machine Learning</strong>, <strong>Deep Learning (NLP &amp; Computer Vision)</strong>, dan <strong>Backend AI API</strong>.
+          <strong>John Edward Simanjuntak</strong> — mahasiswa Ilmu Komputer di UPN &ldquo;Veteran&rdquo; Jawa Timur yang berfokus membangun solusi <strong>Machine Learning</strong>, <strong>Deep Learning (NLP &amp; Computer Vision)</strong>, <strong>Backend AI API</strong>, <strong>Full-Stack Web</strong>, dan <strong>UI/UX Mobile</strong>.
         </p>
         <div class="hero-actions">
           <a href="#projects" class="btn btn-primary">Lihat Proyek IT ↓</a>
@@ -1556,8 +1704,8 @@
       </div>
       <div class="hero-stats" aria-label="Ringkasan capaian">
         <div class="stat-box">
-          <div class="stat-value">03</div>
-          <div class="stat-label">Proyek AI &amp; ML</div>
+          <div class="stat-value">05</div>
+          <div class="stat-label">Proyek IT &amp; UI</div>
         </div>
         <div class="stat-box">
           <div class="stat-value">96.7%</div>
@@ -1568,8 +1716,8 @@
           <div class="stat-label">Pytest Lulus</div>
         </div>
         <div class="stat-box">
-          <div class="stat-value">04</div>
-          <div class="stat-label">Kepanitiaan</div>
+          <div class="stat-value">90+</div>
+          <div class="stat-label">Screen UI Alexa</div>
         </div>
       </div>
     </div>
@@ -1584,17 +1732,19 @@
 <section id="projects" class="section-pad">
   <div class="container">
     <div class="sec-header reveal">
-      <div class="sec-eyebrow">01 / Selected Engineering Work</div>
-      <h2 class="sec-heading">IT &amp; AI Projects</h2>
-      <p class="sec-sub">Kumpulan proyek teknis di bidang prediksi permintaan, Natural Language Processing, dan Computer Vision — lengkap dengan hasil evaluasi dan arsitektur.</p>
+      <div class="sec-eyebrow">01 / Selected Engineering &amp; Design Work</div>
+      <h2 class="sec-heading">IT Projects &amp; UI/UX</h2>
+      <p class="sec-sub">Kumpulan proyek teknis di bidang AI/ML, Backend API, Full-Stack Web, dan desain aplikasi mobile — lengkap dengan hasil evaluasi dan arsitektur.</p>
       <div class="sec-line"></div>
     </div>
 
     <div class="filter-bar reveal reveal-delay-1" role="tablist" aria-label="Filter proyek">
-      <button class="filter-btn active" data-filter="all" type="button">Semua (3)</button>
+      <button class="filter-btn active" data-filter="all" type="button">Semua (5)</button>
       <button class="filter-btn" data-filter="backend" type="button">AI &amp; Backend</button>
       <button class="filter-btn" data-filter="nlp" type="button">NLP</button>
       <button class="filter-btn" data-filter="cv" type="button">Computer Vision</button>
+      <button class="filter-btn" data-filter="web" type="button">Full-Stack Web</button>
+      <button class="filter-btn" data-filter="uiux" type="button">UI/UX Mobile</button>
     </div>
 
     <div class="projects-grid">
@@ -1819,6 +1969,157 @@
           <span class="project-note-inline">ASAH Deep Learning Submission</span>
         </div>
       </article>
+
+      <!-- PROJECT 4: STEPX E-COMMERCE WEB -->
+      <article class="project-card featured reveal" data-category="web">
+        <div class="project-main">
+          <div class="project-meta-top">
+            <span class="project-idx">Project 04 · Full-Stack Web · EAS Pemrograman Web</span>
+            <span class="status-badge">3 Role RBAC · MySQL</span>
+          </div>
+          <h3 class="project-title">StepX Store — E-Commerce Sepatu Full-Stack</h3>
+          <div class="project-subtitle">PHP &amp; MySQL · Multi-Role · Keranjang, Transaksi &amp; Laporan Laba</div>
+          <p class="project-desc">
+            Aplikasi web e-commerce sepatu berbasis <strong>PHP Native &amp; MySQL</strong> dengan pemisahan peran <em>pembeli</em>, <em>penjual</em>, dan <em>admin</em>. Mencakup katalog dengan filter brand/kategori, pemilihan ukuran &amp; stok per varian, keranjang berbasis database, checkout &amp; riwayat status pesanan, reset password berbasis token, serta laporan laba/margin (HPP).
+          </p>
+          <div class="metrics-row">
+            <div class="metric-pill">
+              <div class="metric-val">12</div>
+              <div class="metric-lbl">Tabel Relasional</div>
+            </div>
+            <div class="metric-pill">
+              <div class="metric-val">04</div>
+              <div class="metric-lbl">SQL Views Analitik</div>
+            </div>
+            <div class="metric-pill">
+              <div class="metric-val">03</div>
+              <div class="metric-lbl">Peran Pengguna</div>
+            </div>
+            <div class="metric-pill">
+              <div class="metric-val">12</div>
+              <div class="metric-lbl">Produk Demo</div>
+            </div>
+          </div>
+          <div class="tag-list">
+            <span class="tag">PHP 8</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">HTML / CSS</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">Prepared Statements</span>
+            <span class="tag">Laragon</span>
+          </div>
+          <div class="project-footer">
+            <button class="detail-btn" data-modal="stepx" type="button">Detail Modul &amp; Skema DB →</button>
+            <span class="project-note-inline">stepx_db.sql · e-commerce</span>
+          </div>
+        </div>
+
+        <div class="viz-panel">
+          <div class="viz-head">
+            <span class="viz-title">Hak Akses &amp; Modul per Peran</span>
+            <span class="viz-unit">RBAC</span>
+          </div>
+          <div class="role-grid">
+            <div class="role-row">
+              <strong>Pembeli</strong>
+              <span>Katalog &amp; filter, keranjang tersimpan di DB, checkout multi-ukuran, profil &amp; alamat, riwayat pesanan.</span>
+            </div>
+            <div class="role-row">
+              <strong>Penjual</strong>
+              <span>CRUD produk &amp; stok ukuran, kelola transaksi masuk, pantau HPP, margin, dan laporan laba bulanan.</span>
+            </div>
+            <div class="role-row">
+              <strong>Admin</strong>
+              <span>Kontrol penuh katalog, seluruh pesanan, serta ringkasan analitik pelanggan &amp; produk terlaris.</span>
+            </div>
+          </div>
+          <div class="arch-flow" aria-label="Arsitektur keamanan StepX">
+            <span class="arch-node">password_hash()</span>
+            <span class="arch-arrow">→</span>
+            <span class="arch-node">mysqli::prepare()</span>
+            <span class="arch-arrow">→</span>
+            <span class="arch-node">4 SQL Views</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- PROJECT 5: ALEXA MOBILE APP UI/UX (FIGMA) -->
+      <article class="project-card featured reveal" data-category="uiux">
+        <div class="project-main">
+          <div class="project-meta-top">
+            <span class="project-idx">Project 05 · UI/UX Mobile App Design · Figma</span>
+            <span class="status-badge">90+ Frames · 390×844</span>
+          </div>
+          <h3 class="project-title">Alexa — Marketplace Layanan On-Demand</h3>
+          <div class="project-subtitle">Desain Aplikasi Mobile · Tema Dark Navy &amp; Gold · End-to-End Flow</div>
+          <p class="project-desc">
+            Perancangan antarmuka aplikasi mobile berbahasa Indonesia untuk pemesanan jasa <em>on-demand</em> (seperti dokter umum, guru privat, <em>hair stylist</em>, dan asisten rumah tangga). Mencakup <strong>90+ layar</strong> lengkap dari login biometrik &amp; OTP, eksplorasi pekerja, dompet <strong>AlexaPay</strong>, <strong>PayLater</strong>, pembayaran <strong>QRIS</strong>, membership <strong>Alexa Premium</strong>, tracking pesanan, chat, hingga mode pekerja.
+          </p>
+          <div class="metrics-row">
+            <div class="metric-pill">
+              <div class="metric-val">90+</div>
+              <div class="metric-lbl">Mobile Screens</div>
+            </div>
+            <div class="metric-pill">
+              <div class="metric-val">390×844</div>
+              <div class="metric-lbl">Canvas Viewport</div>
+            </div>
+            <div class="metric-pill">
+              <div class="metric-val">06</div>
+              <div class="metric-lbl">Metode Bayar</div>
+            </div>
+          </div>
+          <div class="tag-list">
+            <span class="tag">Figma</span>
+            <span class="tag">Mobile UI/UX</span>
+            <span class="tag">Dark Theme</span>
+            <span class="tag">Biometric Auth</span>
+            <span class="tag">E-Wallet &amp; QRIS</span>
+            <span class="tag">Chat &amp; Tracking</span>
+          </div>
+          <div class="project-footer">
+            <div class="figma-actions">
+              <button class="detail-btn" data-modal="alexa" type="button">Detail Alur UI →</button>
+              <a class="detail-btn ghost" href="https://www.figma.com/design/OxtuHSZLAsBLhdooAQHFTd/Alexa?node-id=0-1&amp;t=6Yd1GeHCj0Fd8bKV-1" target="_blank" rel="noopener noreferrer">Buka di Figma ↗</a>
+            </div>
+            <span class="project-note-inline">Public view-only Figma file</span>
+          </div>
+        </div>
+
+        <div class="viz-panel">
+          <div class="viz-head">
+            <span class="viz-title">Pratinjau Interaktif Figma — Alexa</span>
+            <span class="viz-unit">Page 1</span>
+          </div>
+          <div class="figma-embed-box" id="alexaEmbedBox">
+            <div class="figma-placeholder" id="alexaPlaceholder">
+              <div class="figma-mock-screens" aria-hidden="true">
+                <div class="figma-phone">
+                  <div class="figma-phone-bar"></div>
+                  <div class="figma-phone-line"></div>
+                  <div class="figma-phone-line" style="width:72%"></div>
+                  <div class="figma-phone-btn"></div>
+                </div>
+                <div class="figma-phone center">
+                  <div class="figma-phone-bar"></div>
+                  <div class="figma-phone-accent"></div>
+                  <div class="figma-phone-line"></div>
+                  <div class="figma-phone-line" style="width:66%"></div>
+                  <div class="figma-phone-btn"></div>
+                </div>
+                <div class="figma-phone">
+                  <div class="figma-phone-bar"></div>
+                  <div class="figma-phone-line"></div>
+                  <div class="figma-phone-line" style="width:80%"></div>
+                  <div class="figma-phone-btn"></div>
+                </div>
+              </div>
+              <p>Jelajahi 90+ layar desain <strong>Alexa</strong> langsung dari Figma (di-load saat diminta agar halaman tetap ringan).</p>
+              <button class="detail-btn" id="loadFigmaBtn" type="button">Muat Preview Figma Interaktif</button>
+            </div>
+          </div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -1857,6 +2158,9 @@
         <p class="skill-group-desc">Membungkus model menjadi REST API teruji, integrasi LLM dengan guardrail, dan ekspor model lintas platform.</p>
         <div class="skill-chip-wrap">
           <span class="skill-chip">FastAPI</span>
+          <span class="skill-chip">PHP 8</span>
+          <span class="skill-chip">MySQL</span>
+          <span class="skill-chip">SQL Views</span>
           <span class="skill-chip">REST API Design</span>
           <span class="skill-chip">Pydantic</span>
           <span class="skill-chip">Gemini API</span>
@@ -1875,6 +2179,7 @@
         <p class="skill-group-desc">Latar belakang desain grafis, dokumentasi acara, dan produksi konten visual untuk kepanitiaan maupun proyek.</p>
         <div class="skill-chip-wrap">
           <span class="skill-chip">Figma</span>
+          <span class="skill-chip">Mobile UI/UX</span>
           <span class="skill-chip">Canva</span>
           <span class="skill-chip">Adobe Photoshop</span>
           <span class="skill-chip">CapCut</span>
@@ -1896,8 +2201,21 @@
       <p class="sec-sub">Pengalaman aktif berorganisasi, melayani, dan berkolaborasi dalam berbagai kegiatan di lingkungan UKKK UPN &ldquo;Veteran&rdquo; Jawa Timur.</p>
       <div class="sec-line"></div>
     </div>
-
+    
     <div class="exp-grid">
+      <!-- ASAH DICODING -->
+       <article class="exp-card span-2 reveal reveal-delay-1">
+        <div class="exp-top">
+          <span class="exp-year">2026</span>
+          <span class="exp-role-badge">Next - Gen AI Engineer</span>
+        </div>
+        <h3 class="exp-title">ASAH</h3>
+        <div class="exp-org">Dicoding x Goto</div>
+        <p class="exp-desc">
+          Mengikuti kelas Next Gen AI Enginner yang dimana mempelajari hal seputar Machine learning, Deep learning dan Generative AI
+        </p>
+      </article>
+
       <!-- OMKB 2026 WITH CERTIFICATE -->
       <article class="exp-card has-cert reveal">
         <div class="exp-body">
@@ -1922,7 +2240,7 @@
       <article class="exp-card reveal reveal-delay-1">
         <div class="exp-top">
           <span class="exp-year">2026</span>
-          <span class="exp-role-badge">Divisi Musik</span>
+          <span class="exp-role-badge">Divisi Musik(Filler)</span>
         </div>
         <h3 class="exp-title">Natal 2026</h3>
         <div class="exp-org">UKKK UPN &ldquo;Veteran&rdquo; Jawa Timur</div>
@@ -1947,10 +2265,10 @@
       <!-- MUSIK BAKSOS -->
       <article class="exp-card span-2 reveal reveal-delay-1">
         <div class="exp-top">
-          <span class="exp-year">UK3</span>
-          <span class="exp-role-badge">Gitaris</span>
+          <span class="exp-year">2025</span>
+          <span class="exp-role-badge">Divisi Musik(Gitaris)</span>
         </div>
-        <h3 class="exp-title">Musik Baksos</h3>
+        <h3 class="exp-title">Bakti Sosial</h3>
         <div class="exp-org">UKKK UPN &ldquo;Veteran&rdquo; Jawa Timur</div>
         <p class="exp-desc">
           Berkontribusi sebagai gitaris dalam tim musik pengiring pada kegiatan Bakti Sosial (Baksos) UK3.
@@ -2034,7 +2352,7 @@
           <button class="gallery-item photo" type="button" data-lightbox="foto2.jpeg" data-caption="Photography — Dokumentasi 02">
             <img src="foto2.jpeg" alt="Foto Dokumentasi 2">
           </button>
-          <button class="gallery-item photo" type="button" data-lightbox="foto3.jpeg" data-caption="Photography — Dokumentasi 03">
+          <button class="gallery-item photo" type="button" data-lightbox="foto3.JPG" data-caption="Photography — Dokumentasi 03">
             <img src="foto3.JPG" alt="Foto Dokumentasi 3">
           </button>
         </div>
@@ -2216,6 +2534,65 @@
           </div>
         </div>
       `
+    },
+    stepx: {
+      eyebrow: 'Project 04 · Full-Stack Web · EAS Pemrograman Web',
+      title: 'StepX Store — E-Commerce Sepatu Full-Stack',
+      html: `
+        <p style="color:var(--text-muted);font-weight:300;">
+          Aplikasi web toko sepatu berbasis PHP Native dan MySQL (berjalan di lingkungan Laragon) dengan alur e-commerce lengkap dari katalog hingga laporan laba berbasis HPP.
+        </p>
+        <div class="modal-section">
+          <h4>Fitur Utama &amp; Keamanan</h4>
+          <ul>
+            <li><strong>Multi-Role RBAC (3 Peran):</strong> navigasi dan akses halaman otomatis menyesuaikan peran <em>pembeli</em>, <em>penjual</em>, atau <em>admin</em>.</li>
+            <li><strong>Katalog &amp; Varian Ukuran:</strong> filter brand/kategori, stok terpisah per ukuran sepatu (<code>produk_ukuran</code>), serta tampilan keranjang tersimpan di database (bukan hanya session).</li>
+            <li><strong>Transaksi &amp; Tracking:</strong> halaman <code>cart.php</code>, <code>pesanan.php</code>, dan <code>detail_pesanan.php</code> lengkap dengan riwayat perubahan status (<code>riwayat_status_pesanan</code>).</li>
+            <li><strong>Laporan Laba &amp; Margin:</strong> modul <code>laba.php</code> untuk memantau pendapatan, Harga Pokok Penjualan (HPP), dan margin penjualan.</li>
+            <li><strong>Autentikasi &amp; Proteksi SQL:</strong> menggunakan <code>password_hash()</code>, <em>prepared statements</em> (<code>mysqli::prepare()</code>), dan alur reset password berbasis token (<code>password_resets</code>).</li>
+          </ul>
+        </div>
+        <div class="modal-section">
+          <h4>Struktur Database (<code>stepx_db.sql</code>)</h4>
+          <div class="modal-table-wrap">
+            <table class="modal-table">
+              <thead>
+                <tr><th>Kategori</th><th>Entitas / View</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Tabel Inti (12)</td><td><code>users</code>, <code>produk</code>, <code>kategori</code>, <code>produk_ukuran</code>, <code>produk_gambar</code>, <code>keranjang</code>, <code>pesanan</code>, <code>detail_pesanan</code>, <code>riwayat_status_pesanan</code>, <code>alamat_pembeli</code>, <code>profil_penjual</code>, <code>password_resets</code></td></tr>
+                <tr class="highlight"><td>SQL Views (4)</td><td><code>v_database_pelanggan</code>, <code>v_laporan_laba_bulanan</code>, <code>v_produk_terlaris</code>, <code>v_stok_margin</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin-top:0.7rem;font-size:0.86rem;">
+            Data demo awal mencakup <strong>12 produk</strong>, <strong>4 kategori</strong>, <strong>17 varian ukuran</strong>, <strong>10 pengguna</strong> (admin, penjual, pembeli), dan <strong>10 pesanan</strong>.
+          </p>
+        </div>
+      `
+    },
+    alexa: {
+      eyebrow: 'Project 05 · UI/UX Mobile App Design · Figma',
+      title: 'Alexa — Marketplace Layanan On-Demand',
+      html: `
+        <p style="color:var(--text-muted);font-weight:300;">
+          Desain UI/UX aplikasi mobile berbahasa Indonesia di Figma dengan palet <em>dark navy</em>, aksen <em>gold</em>, dan tombol aksi biru cerah pada viewport standar <code>390×844</code>.
+        </p>
+        <div class="modal-section">
+          <h4>Cakupan Modul (90+ Layar pada Page 1)</h4>
+          <ul>
+            <li><strong>Auth &amp; Keamanan:</strong> Login/Sign Up (guest &amp; member), Forgot Password, Ubah Sandi, PIN 6-digit (<em>Masukkan Sandi</em>), OTP, dan login biometrik (Face ID &amp; Fingerprint).</li>
+            <li><strong>Eksplorasi Layanan &amp; Pekerja:</strong> Home Page (login/non-login), pencarian cepat, filter kategori jasa &amp; harga, serta halaman detail berbagai profesi (Dokter Umum, Guru Privat, <em>Hair Stylist</em>, ART, dll.).</li>
+            <li><strong>Pemesanan &amp; Pembayaran:</strong> Checkout Order, <strong>AlexaPay</strong>, <strong>Alexa PayLater</strong>, <strong>QRIS</strong>, GoPay, DANA, OVO, konfirmasi sukses, dan Invoice Jasa (biaya layanan + transportasi).</li>
+            <li><strong>Membership &amp; Retention:</strong> kartu <strong>Alexa Premium Card</strong>, alur langganan, riwayat transaksi &amp; pemesanan.</li>
+            <li><strong>Operasional &amp; Mode Pekerja:</strong> Detail Pesanan dengan pelacakan peta, pop-up cancel/laporkan, Rating &amp; Ulasan 5 bintang, Chat pekerja &amp; Contact Service, serta halaman Profile Worker, Performa, dan Update Rekening.</li>
+          </ul>
+        </div>
+        <div class="modal-section">
+          <h4>Tautan Figma</h4>
+          <p><a href="https://www.figma.com/design/OxtuHSZLAsBLhdooAQHFTd/Alexa?node-id=0-1&amp;t=6Yd1GeHCj0Fd8bKV-1" target="_blank" rel="noopener noreferrer" style="color:#fff;border-bottom:1px solid rgba(255,255,255,0.4);text-decoration:none;">Buka file Figma &ldquo;Alexa&rdquo; (View-only) ↗</a></p>
+        </div>
+      `
     }
   };
 
@@ -2299,6 +2676,22 @@
   });
   document.getElementById('lightboxClose').addEventListener('click', closeModals);
   lightboxModal.addEventListener('click', e => { if (e.target === lightboxModal) closeModals(); });
+
+  // Lazy-load Figma interactive embed for Alexa
+  const loadFigmaBtn = document.getElementById('loadFigmaBtn');
+  if (loadFigmaBtn) {
+    loadFigmaBtn.addEventListener('click', () => {
+      const box = document.getElementById('alexaEmbedBox');
+      const iframe = document.createElement('iframe');
+      iframe.className = 'figma-iframe';
+      iframe.src = 'https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fdesign%2FOxtuHSZLAsBLhdooAQHFTd%2FAlexa%3Fnode-id%3D0-1';
+      iframe.title = 'Alexa Mobile App UI/UX — Figma Embed';
+      iframe.allowFullscreen = true;
+      iframe.loading = 'lazy';
+      box.innerHTML = '';
+      box.appendChild(iframe);
+    });
+  }
 
   // Keyboard Escape
   document.addEventListener('keydown', e => {
